@@ -49,7 +49,7 @@ const DEFAULT_DATA = {
     {
       time: "Evening",
       title: "Crackers & Shanteshwari Devi Darshan",
-      description: "Grand fireworks welcome, garland offering, and Maha Aarti."
+      description: "Grand fireworks welcome, garland offering, and Shanteshwari Devi Darshan."
     }
   ],
   committee: [
