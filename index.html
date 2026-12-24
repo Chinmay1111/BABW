@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bhoir Ali Boys — Shanteshwari Devi Dharmik Yatra</title>
+  <meta name="description" content="Official demo website for Bhoir Ali Boys celebrating the annual Shanteshwari Devi Dharmik Yatra with grand garland procession, DJ, dance, firecrackers, and our dedicated committee." />
+
+  <!-- Favicon & App Icon -->
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="shortcut icon" type="image/png" href="images/favicon.png" />
+  <link rel="apple-touch-icon" href="images/logo.png" />
+  <meta name="theme-color" content="#7a1414" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&family=Yatra+One&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Decorative top marigold toran strip -->
+  <div class="toran-bar" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <img src="images/logo.png" alt="Bhoir Ali Boys Logo" class="brand-logo" />
+        <span class="brand-text">
+          <strong>Bhoir Ali Boys</strong>
+          <small>Shanteshwari Devi Yatra</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About Yatra</a>
+        <a href="#rituals">Rituals</a>
+        <a href="#committee">Committee</a>
+        <a href="#group-photo">Group Photo</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn-spark" id="fireworksBtn" title="Trigger festive fireworks" type="button">
+          ✨ Celebrate
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" type="button">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <canvas id="festiveCanvas" aria-hidden="true"></canvas>
+    <div class="hero-glow" aria-hidden="true"></div>
+
+    <div class="container hero-content">
+      <div class="hero-logo-wrap reveal">
+        <img src="images/logo.png" alt="Bhoir Ali Boys Emblem" class="hero-logo" />
+      </div>
+      <p class="devotional-mantra reveal" id="heroMantra">॥ श्री शांतेश्वरी देवी प्रसन्न ॥</p>
+      <h1 class="hero-title reveal" id="heroGroupName">Bhoir Ali Boys</h1>
+      <p class="hero-subtitle reveal">
+        Celebrating our annual <strong>Dharmik Yatra</strong> for <strong>Shanteshwari Devi</strong> —
+        taking the sacred garland with DJ beats, dance, devotion, and festive fireworks.
+      </p>
+
+      <div class="hero-badges reveal">
+        <span class="badge">🌺 Grand Garland Ritual</span>
+        <span class="badge">🎶 DJ &amp; Dance Procession</span>
+        <span class="badge">🎆 Crackers &amp; Celebration</span>
+      </div>
+
+      <div class="hero-cta reveal">
+        <a href="#rituals" class="btn btn-primary">Explore Rituals</a>
+        <a href="#committee" class="btn btn-outline">Meet Committee</a>
+      </div>
+
+      <div class="yatra-meta reveal">
+        <div class="meta-item">
+          <span class="meta-label">Next Yatra</span>
+          <span class="meta-value" id="yatraDateText">Coming Soon</span>
+        </div>
+        <div class="meta-divider" aria-hidden="true"></div>
+        <div class="meta-item">
+          <span class="meta-label">Countdown</span>
+          <span class="meta-value" id="countdownText">Update date in script.js</span>
+        </div>
+      </div>
+    </div>
+
+    <a href="#about" class="scroll-indicator" aria-label="Scroll to about section">
+      <span></span>
+    </a>
+  </section>
+
+  <!-- About Section -->
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Devotion &amp; Unity</span>
+        <h2>About the Dharmik Yatra</h2>
+        <p>
+          Every year, Bhoir Ali Boys come together with faith, energy, and brotherhood to honor
+          <strong>Shanteshwari Devi</strong>. From preparing the sacred garland to marching together
+          in a joyful DJ procession filled with dance and fireworks, our yatra celebrates both
+          tradition and togetherness.
+        </p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card reveal">
+          <div class="stat-number" data-count="10">0</div>
+          <div class="stat-label">Committee Roles</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-number" data-count="100">0</div>
+          <div class="stat-label">% Devotion &amp; Energy</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-number" data-count="4">0</div>
+          <div class="stat-label">Signature Rituals</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-number" data-count="1">0</div>
+          <div class="stat-label">United Family</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rituals Section -->
+  <section class="section rituals" id="rituals">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Our Tradition</span>
+        <h2>Sacred Garland Ritual &amp; Celebration</h2>
+        <p>
+          The heart of our yatra is taking the grand garland to Shanteshwari Devi with full joy,
+          rhythm, and devotion.
+        </p>
+      </div>
+
+      <div class="rituals-grid">
+        <article class="ritual-card reveal">
+          <div class="ritual-icon" aria-hidden="true">🌺</div>
+          <h3>Sacred Garland (हार अर्पण)</h3>
+          <p>
+            Fresh marigold and rose garlands are offered with traditional prayers and tilak before
+            the procession begins.
+          </p>
+        </article>
+
+        <article class="ritual-card reveal">
+          <div class="ritual-icon" aria-hidden="true">🎧</div>
+          <h3>Grand DJ Procession (डीजे मिरवणूक)</h3>
+          <p>
+            Carrying the garland high, the entire group moves together with energetic DJ music,
+            devotional beats, and unmatched enthusiasm.
+          </p>
+        </article>
+
+        <article class="ritual-card reveal">
+          <div class="ritual-icon" aria-hidden="true">💃</div>
+          <h3>Dance &amp; Enjoyment (नृत्य व जल्लोष)</h3>
+          <p>
+            Friends, youth, and devotees celebrate every step of the route with joyful dancing,
+            laughter, and collective pride.
+          </p>
+        </article>
+
+        <article class="ritual-card reveal">
+          <div class="ritual-icon" aria-hidden="true">🎆</div>
+          <h3>Crackers &amp; Maha Aarti (फटाके व महाआरती)</h3>
+          <p>
+            Festive firecrackers light up the celebration along the way, concluding with a peaceful
+            and sacred Maha Aarti for Shanteshwari Devi.
+          </p>
+        </article>
+      </div>
+
+      <!-- Simple Yatra Flow Timeline -->
+      <div class="timeline-card reveal">
+        <h3>Yatra Day Flow (Demo Schedule)</h3>
+        <div class="timeline" id="yatraTimeline">
+          <div class="timeline-step">
+            <span class="step-time">Morning</span>
+            <span class="step-dot"></span>
+            <div>
+              <strong>Pooja &amp; Garland Setup</strong>
+              <p>Gathering at Bhoir Ali, preparing the garland &amp; sound setup.</p>
+            </div>
+          </div>
+          <div class="timeline-step">
+            <span class="step-time">Afternoon</span>
+            <span class="step-dot"></span>
+            <div>
+              <strong>DJ Procession &amp; Dance</strong>
+              <p>Taking the sacred garland with DJ music, dance, and joy.</p>
+            </div>
+          </div>
+          <div class="timeline-step">
+            <span class="step-time">Evening</span>
+            <span class="step-dot"></span>
+            <div>
+              <strong>Crackers &amp; Shanteshwari Devi Darshan</strong>
+              <p>Grand fireworks welcome, garland offering, and Maha Aarti.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Committee Members Section (Passport Photos) -->
+  <section class="section committee" id="committee">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Leadership &amp; Team</span>
+        <h2>Our Committee Members</h2>
+        <p>
+          Passport-size photo cards organized by designation. Replace the demo images in
+          <code>images/committee/</code> when you share the photos, or click any card to preview a photo.
+        </p>
+      </div>
+
+      <div class="filter-bar reveal" role="tablist" aria-label="Filter committee by department">
+        <button class="filter-btn active" data-filter="all" type="button">All Members</button>
+        <button class="filter-btn" data-filter="leadership" type="button">Core Leadership</button>
+        <button class="filter-btn" data-filter="finance" type="button">Finance &amp; Admin</button>
+        <button class="filter-btn" data-filter="procession" type="button">Garland, DJ &amp; Fireworks</button>
+        <button class="filter-btn" data-filter="volunteers" type="button">Volunteers</button>
+      </div>
+
+      <div class="committee-grid" id="committeeGrid">
+        <!-- Populated dynamically by script.js so editing names/photos is super easy -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Group Photo Section -->
+  <section class="section group-photo-section" id="group-photo">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">One Family</span>
+        <h2>Bhoir Ali Boys — Group Photo</h2>
+        <p>
+          This wide frame is aligned and ready for your official group photo. Place your file at
+          <code>images/group-photo.jpg</code> or use the preview button below to test alignment right now.
+        </p>
+      </div>
+
+      <div class="group-frame-card reveal">
+        <div class="group-photo-frame" id="groupPhotoFrame">
+          <img
+            id="groupPhotoImg"
+            src="images/group-photo.jpg"
+            alt="Bhoir Ali Boys Group Photo"
+            class="group-photo-img fit-cover"
+          />
+          <div class="group-placeholder" id="groupPlaceholder">
+            <div class="placeholder-icon" aria-hidden="true">📸</div>
+            <h3>Group Photo Slot Ready</h3>
+            <p>
+              Save your group photo as <strong>images/group-photo.jpg</strong><br />
+              (Recommended wide landscape ratio: 16:9 or 3:2)
+            </p>
+          </div>
+          <div class="frame-corner tl" aria-hidden="true"></div>
+          <div class="frame-corner tr" aria-hidden="true"></div>
+          <div class="frame-corner bl" aria-hidden="true"></div>
+          <div class="frame-corner br" aria-hidden="true"></div>
+        </div>
+
+        <div class="group-controls">
+          <label class="btn btn-primary btn-sm file-btn">
+            📤 Preview Group Photo
+            <input type="file" id="groupPhotoInput" accept="image/*" hidden />
+          </label>
+          <button class="btn btn-outline-dark btn-sm" id="toggleFitBtn" type="button">
+            Alignment: Cover
+          </button>
+          <button class="btn btn-outline-dark btn-sm" id="fullscreenGroupBtn" type="button">
+            🔍 Full View
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Devotional Banner / Quote -->
+  <section class="blessing-banner">
+    <div class="container blessing-inner reveal">
+      <span class="blessing-symbol" aria-hidden="true">🙏</span>
+      <h2>॥ जय शांतेश्वरी देवी ॥</h2>
+      <p>Faith in our hearts, rhythm in our steps, unity in our brotherhood.</p>
+      <button class="btn btn-light" id="bannerCelebrateBtn" type="button">
+        🎆 Light Up Fireworks
+      </button>
+    </div>
+  </section>
+
+  <!-- Contact / Footer -->
+  <footer class="footer" id="contact">
+    <div class="container footer-grid">
+      <div class="footer-col footer-brand-col">
+        <div class="footer-brand">
+          <img src="images/logo.png" alt="Bhoir Ali Boys Logo" class="footer-logo" />
+          <h3>Bhoir Ali Boys</h3>
+        </div>
+        <p>
+          Annual Dharmik Yatra dedicated to <strong>Shanteshwari Devi</strong>.
+          Celebrated with sacred garland, DJ procession, dance, and crackers.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Yatra</a></li>
+          <li><a href="#rituals">Sacred Rituals</a></li>
+          <li><a href="#committee">Committee Members</a></li>
+          <li><a href="#group-photo">Group Photo</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact (Demo)</h4>
+        <ul>
+          <li id="contactLocation">📍 Bhoir Ali, Maharashtra</li>
+          <li id="contactPhone">📞 +91 98XXX XXXXX</li>
+          <li id="contactInstagram">📸 @bhoiraliboys</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>
+          © <span id="yearText"></span> <span id="footerGroupName">Bhoir Ali Boys</span> · Shanteshwari Devi Dharmik Yatra · Demo Website
+          <a href="admin.html" id="hiddenAdminLink" style="display: none; margin-left: 0.75rem; color: #ffd97d; opacity: 0.75;">Admin</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Group Photo -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Image preview">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close preview" type="button">×</button>
+    <img id="lightboxImg" src="" alt="Full view preview" />
+  </div>
+
+  <!-- Hidden file input for previewing any committee passport photo -->
+  <input type="file" id="memberPhotoInput" accept="image/*" hidden />
+
+  <script src="script.js"></script>
+</body>
+</html>

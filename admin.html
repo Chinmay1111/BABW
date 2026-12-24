@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Panel — Bhoir Ali Boys</title>
+
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <!-- Lock Screen -->
+  <section class="lock-screen" id="lockScreen">
+    <div class="lock-card">
+      <img src="images/logo.png" alt="Bhoir Ali Boys Logo" class="lock-logo" />
+      <h1>Hidden Admin Panel</h1>
+      <p class="lock-sub">Enter your committee PIN to manage Bhoir Ali Boys website.</p>
+
+      <form id="loginForm" autocomplete="off">
+        <input
+          type="password"
+          id="pinInput"
+          inputmode="numeric"
+          maxlength="12"
+          placeholder="Enter PIN (demo: 1234)"
+          required
+        />
+        <button type="submit" class="btn btn-primary btn-block">Unlock Admin</button>
+      </form>
+      <p class="lock-error" id="lockError" role="alert"></p>
+
+      <div class="lock-footer">
+        <a href="index.html" class="back-link">← Back to Public Website</a>
+        <span class="demo-note">Client-side demo lock · Default PIN: <strong>1234</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Admin Dashboard -->
+  <div class="admin-shell hidden" id="adminShell">
+    <header class="admin-topbar">
+      <div class="topbar-brand">
+        <img src="images/logo.png" alt="Logo" />
+        <div>
+          <strong>Bhoir Ali Boys</strong>
+          <small>Committee Admin Dashboard</small>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <a href="index.html" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">↗ View Site</a>
+        <button type="button" class="btn btn-secondary btn-sm" id="hideAdminBtn" title="Lock and hide admin panel">
+          🙈 Lock &amp; Hide
+        </button>
+      </div>
+    </header>
+
+    <div class="admin-layout">
+      <!-- Sidebar Tabs -->
+      <aside class="admin-sidebar">
+        <nav class="tab-nav" aria-label="Admin sections">
+          <button class="tab-btn active" data-tab="general" type="button">⚙️ Event &amp; Contact</button>
+          <button class="tab-btn" data-tab="committee" type="button">👥 Committee Members</button>
+          <button class="tab-btn" data-tab="members-list" type="button">👕 Members List</button>
+          <button class="tab-btn" data-tab="expenses" type="button">💸 Expenses</button>
+          <button class="tab-btn" data-tab="group" type="button">📸 Group Photo</button>
+          <button class="tab-btn" data-tab="schedule" type="button">🗓 Yatra Schedule</button>
+          <button class="tab-btn" data-tab="settings" type="button">🔒 Visibility &amp; Backup</button>
+        </nav>
+
+        <div class="sidebar-tip">
+          <strong>Tip to open anytime</strong>
+          <p>On the main site, press <code>Ctrl+Shift+A</code> (or <code>⌘+Shift+A</code>), or click the logo <strong>5 times</strong>.</p>
+        </div>
+      </aside>
+
+      <!-- Content Area -->
+      <main class="admin-main">
+        <!-- Toast notification -->
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+        <!-- TAB: General / Event & Contact -->
+        <section class="panel active" id="tab-general">
+          <div class="panel-header">
+            <h2>Event &amp; Contact Details</h2>
+            <p>Updates here reflect live on the main website after saving.</p>
+          </div>
+
+          <form id="generalForm" class="card form-grid">
+            <label>
+              <span>Devotional Greeting (Mantra)</span>
+              <input type="text" id="fieldMantra" placeholder="॥ श्री शांतेश्वरी देवी प्रसन्न ॥" />
+            </label>
+            <label>
+              <span>Group Name</span>
+              <input type="text" id="fieldGroupName" placeholder="Bhoir Ali Boys" />
+            </label>
+            <label>
+              <span>Yatra Date &amp; Time (for Countdown)</span>
+              <input type="datetime-local" id="fieldYatraDate" />
+            </label>
+            <label>
+              <span>Location</span>
+              <input type="text" id="fieldLocation" placeholder="Bhoir Ali, Maharashtra" />
+            </label>
+            <label>
+              <span>Contact Phone</span>
+              <input type="text" id="fieldPhone" placeholder="+91 98XXX XXXXX" />
+            </label>
+            <label>
+              <span>Instagram Handle</span>
+              <input type="text" id="fieldInstagram" placeholder="@bhoiraliboys" />
+            </label>
+
+            <div class="form-actions full">
+              <button type="submit" class="btn btn-primary">💾 Save Event Details</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- TAB: Committee Members -->
+        <section class="panel" id="tab-committee">
+          <div class="panel-header row-between">
+            <div>
+              <h2>Committee Members (Passport Photos)</h2>
+              <p>Add, edit, remove, or reorder committee members by designation.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="addMemberBtn">+ Add Member</button>
+          </div>
+
+          <div class="members-admin-list" id="membersAdminList"></div>
+        </section>
+
+        <!-- TAB: Members List (Yearly T-Shirt & Payment Lists) -->
+        <section class="panel" id="tab-members-list">
+          <!-- View 1: Create / Select Yearly Members List -->
+          <div id="mlDirectoryView">
+            <div class="panel-header">
+              <h2>Members List</h2>
+              <p>Create a separate members list for each year (T-shirt sizes &amp; payments).</p>
+            </div>
+
+            <div class="card ml-create-card">
+              <div class="ml-create-icon" aria-hidden="true">📋</div>
+              <div class="ml-create-body">
+                <h3>Create Members List</h3>
+                <p>Start a fresh yearly list for your upcoming Shanteshwari Devi Yatra.</p>
+                <form id="createListForm" class="ml-create-form">
+                  <input
+                    type="text"
+                    id="newListNameInput"
+                    required
+                    placeholder="e.g. Yatra 2027"
+                    maxlength="40"
+                  />
+                  <button type="submit" class="btn btn-primary btn-sm">+ Create Members List</button>
+                </form>
+              </div>
+            </div>
+
+            <div class="ml-lists-header">
+              <h3>Saved Yearly Lists</h3>
+            </div>
+            <div class="ml-yearly-grid" id="mlYearlyGrid"></div>
+          </div>
+
+          <!-- View 2: Selected List Form & Table -->
+          <div id="mlDetailView" class="hidden">
+            <div class="panel-header row-between">
+              <div>
+                <button type="button" class="btn btn-ghost btn-sm ml-back-btn" id="mlBackToListsBtn">
+                  ← All Yearly Lists
+                </button>
+                <h2 id="mlActiveListTitle">Members List</h2>
+                <p>Track member names, T-shirt sizes, and payment mode (Cash / GPay / Both).</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="exportMembersCsvBtn">
+                📊 Export CSV
+              </button>
+            </div>
+
+            <form id="membersListForm" class="card members-list-form">
+              <input type="hidden" id="editListMemberIndex" />
+              <div class="members-form-grid">
+                <label>
+                  <span>Member's Name *</span>
+                  <input type="text" id="mlName" required placeholder="Enter full name" />
+                </label>
+                <label>
+                  <span>T-Shirt Size *</span>
+                  <input type="text" id="mlSize" required maxlength="20" placeholder="e.g. M, L, XL, 40, 42" />
+                </label>
+                <label>
+                  <span>Payment Mode *</span>
+                  <select id="mlPayment" required>
+                    <option value="">Select mode</option>
+                    <option value="Cash">Cash</option>
+                    <option value="GPay">GPay</option>
+                    <option value="Both">Both</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Contribution (₹) *</span>
+                  <div class="currency-input">
+                    <span class="currency-prefix">₹</span>
+                    <input type="number" id="mlContribution" min="0" step="1" required placeholder="500" />
+                  </div>
+                </label>
+              </div>
+              <div class="ml-form-actions">
+                <button type="submit" class="btn btn-primary btn-sm" id="mlSubmitBtn">
+                  + Add to List
+                </button>
+                <button type="button" class="btn btn-ghost btn-sm hidden" id="mlCancelEditBtn">
+                  Cancel Edit
+                </button>
+              </div>
+            </form>
+
+            <!-- Summary Stats -->
+            <div class="ml-stats" id="mlStats">
+              <div class="ml-stat">
+                <span class="ml-stat-label">Total Members</span>
+                <strong id="mlTotalCount">0</strong>
+              </div>
+              <div class="ml-stat">
+                <span class="ml-stat-label">Cash</span>
+                <strong id="mlCashCount">0</strong>
+              </div>
+              <div class="ml-stat">
+                <span class="ml-stat-label">GPay</span>
+                <strong id="mlGpayCount">0</strong>
+              </div>
+              <div class="ml-stat">
+                <span class="ml-stat-label">Both</span>
+                <strong id="mlBothCount">0</strong>
+              </div>
+              <div class="ml-stat ml-stat-highlight">
+                <span class="ml-stat-label">Total Contribution</span>
+                <strong id="mlTotalContribution">₹0</strong>
+              </div>
+            </div>
+
+            <!-- Members Table -->
+            <div class="card ml-table-card" id="mlTablePanel">
+              <div class="ml-toolbar">
+                <input type="text" id="mlSearchInput" placeholder="Search member name..." />
+                <select id="mlFilterPayment" aria-label="Filter by payment mode">
+                  <option value="all">All Payments</option>
+                  <option value="Cash">Cash</option>
+                  <option value="GPay">GPay</option>
+                  <option value="Both">Both</option>
+                </select>
+                <select id="mlFilterSize" aria-label="Filter by T-shirt size">
+                  <option value="all">All Sizes</option>
+                </select>
+              </div>
+
+              <div class="pagination-bar" id="mlPaginationTop" aria-label="Top pagination"></div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Sr No.</th>
+                      <th>Member's Name</th>
+                      <th>T-Shirt Size</th>
+                      <th>Payment Mode</th>
+                      <th>Contribution</th>
+                      <th class="col-actions">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="mlTableBody"></tbody>
+                </table>
+              </div>
+
+              <div class="pagination-bar" id="mlPaginationBottom" aria-label="Bottom pagination"></div>
+              <p class="helper-text ml-size-summary" id="mlSizeSummary"></p>
+              <p class="helper-text" style="margin-top: 0.35rem;">Tip: Click on any <strong>Member's Name</strong> to open their <strong>Member Logs Details</strong> &amp; <strong>View Audit Logs</strong>.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: Expenses -->
+        <section class="panel" id="tab-expenses">
+          <div class="panel-header row-between">
+            <div>
+              <h2>Expenses</h2>
+              <p>Track all Shanteshwari Devi Yatra expenses and compare with total contributions.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="exportExpensesCsvBtn">
+              📊 Export CSV
+            </button>
+          </div>
+
+          <div class="exp-stats">
+            <div class="ml-stat">
+              <span class="ml-stat-label">Total Contribution</span>
+              <strong id="expTotalContribution">₹0</strong>
+            </div>
+            <div class="ml-stat ml-stat-highlight">
+              <span class="ml-stat-label">Total Expenses</span>
+              <strong id="expTotalAmount">₹0</strong>
+            </div>
+            <div class="ml-stat" id="expBalanceCard">
+              <span class="ml-stat-label">Balance</span>
+              <strong id="expBalanceAmount">₹0</strong>
+            </div>
+          </div>
+
+          <form id="expensesForm" class="card exp-card">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width: 64px;">Sr No.</th>
+                    <th style="width: 200px;">Expense Item</th>
+                    <th style="width: 150px;">Total Amount (₹)</th>
+                    <th style="width: 160px;">Paid / Remaining</th>
+                    <th>Notes / Vendor</th>
+                    <th style="width: 115px;">Payment Logs</th>
+                  </tr>
+                </thead>
+                <tbody id="expensesTableBody"></tbody>
+                <tfoot>
+                  <tr class="exp-total-row">
+                    <td colspan="2"><strong>Total</strong></td>
+                    <td><strong id="expFooterTotal">₹0</strong></td>
+                    <td colspan="3"><strong id="expFooterPaidSummary">Paid: ₹0 · Pending: ₹0</strong></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+            <div class="ml-form-actions">
+              <button type="submit" class="btn btn-primary btn-sm">💾 Save Expenses</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="addExtraExpenseBtn">+ Add Extra Expense</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- TAB: Group Photo -->
+        <section class="panel" id="tab-group">
+          <div class="panel-header">
+            <h2>Official Group Photo</h2>
+            <p>Upload a group photo to preview &amp; sync across the main site, or use <code>images/group-photo.jpg</code>.</p>
+          </div>
+
+          <div class="card group-admin-card">
+            <div class="group-preview-box">
+              <img id="adminGroupPreview" alt="Group photo preview" />
+              <div class="group-empty" id="adminGroupEmpty">
+                <span>📸</span>
+                <p>No custom group photo uploaded yet. Default path: <code>images/group-photo.jpg</code></p>
+              </div>
+            </div>
+
+            <div class="group-admin-controls">
+              <label class="btn btn-primary btn-sm file-label">
+                📤 Upload Group Photo
+                <input type="file" id="adminGroupInput" accept="image/*" hidden />
+              </label>
+
+              <select id="adminGroupFit" aria-label="Image alignment mode">
+                <option value="cover">Alignment: Cover (Fill Frame)</option>
+                <option value="contain">Alignment: Contain (Show Full Photo)</option>
+              </select>
+
+              <button type="button" class="btn btn-danger-outline btn-sm" id="clearGroupPhotoBtn">
+                Remove Uploaded Photo
+              </button>
+            </div>
+            <p class="helper-text">
+              Uploaded images are automatically resized and saved in browser storage (<code>localStorage</code>) for demo use.
+            </p>
+          </div>
+        </section>
+
+        <!-- TAB: Yatra Schedule -->
+        <section class="panel" id="tab-schedule">
+          <div class="panel-header">
+            <h2>Yatra Day Flow / Schedule</h2>
+            <p>Customize the Morning, Afternoon, and Evening timeline cards.</p>
+          </div>
+
+          <form id="scheduleForm" class="card schedule-admin-list">
+            <div id="scheduleFields"></div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">💾 Save Schedule</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- TAB: Visibility, Security & Backup -->
+        <section class="panel" id="tab-settings">
+          <div class="panel-header">
+            <h2>Visibility, PIN &amp; Backup</h2>
+            <p>Keep the admin link completely hidden from visitors or manage demo backups.</p>
+          </div>
+
+          <div class="card settings-stack">
+            <div class="setting-row">
+              <div>
+                <strong>Show subtle "Admin" link in footer</strong>
+                <p>Keep this OFF to leave the admin page completely hidden on the public website.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="showFooterLinkToggle" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <hr />
+
+            <form id="pinForm" class="pin-change-row">
+              <div>
+                <strong>Change Admin PIN</strong>
+                <p>Current demo default is <code>1234</code>.</p>
+              </div>
+              <div class="pin-inputs">
+                <input type="password" id="newPinInput" minlength="4" maxlength="12" placeholder="New PIN (4+ chars)" required />
+                <button type="submit" class="btn btn-secondary btn-sm">Update PIN</button>
+              </div>
+            </form>
+
+            <hr />
+
+            <div class="backup-row">
+              <div>
+                <strong>Backup / Restore Data</strong>
+                <p>Export all committee edits as JSON, import a backup, or reset to demo defaults.</p>
+              </div>
+              <div class="backup-buttons">
+                <button type="button" class="btn btn-ghost btn-sm" id="exportBtn">⬇️ Export JSON</button>
+                <label class="btn btn-ghost btn-sm file-label">
+                  ⬆️ Import JSON
+                  <input type="file" id="importInput" accept="application/json" hidden />
+                </label>
+                <button type="button" class="btn btn-danger-outline btn-sm" id="resetDemoBtn">↺ Reset Demo</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Member Modal -->
+  <div class="modal" id="memberModal" aria-hidden="true" role="dialog" aria-labelledby="memberModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="memberModalTitle">Add Committee Member</h3>
+        <button type="button" class="icon-close" id="closeMemberModal" aria-label="Close modal">×</button>
+      </div>
+
+      <form id="memberForm" class="member-form">
+        <input type="hidden" id="editMemberIndex" />
+
+        <div class="member-photo-row">
+          <div class="mini-passport" id="modalPhotoPreview">
+            <span>Photo</span>
+          </div>
+          <div>
+            <label class="btn btn-secondary btn-sm file-label">
+              📷 Choose Passport Photo
+              <input type="file" id="modalPhotoInput" accept="image/*" hidden />
+            </label>
+            <p class="helper-text">Or enter a file path like <code>images/committee/president.jpg</code></p>
+            <input type="text" id="fieldMemberPhotoPath" placeholder="images/committee/member.jpg" />
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            <span>Full Name *</span>
+            <input type="text" id="fieldMemberName" required placeholder="e.g. Rajesh Bhoir" />
+          </label>
+          <label>
+            <span>Initials (shown if no photo)</span>
+            <input type="text" id="fieldMemberInitials" maxlength="3" placeholder="RB" />
+          </label>
+          <label>
+            <span>Designation (English) *</span>
+            <input type="text" id="fieldMemberDesignation" required placeholder="e.g. President" />
+          </label>
+          <label>
+            <span>Designation (Marathi / Local)</span>
+            <input type="text" id="fieldMemberLocal" placeholder="e.g. अध्यक्ष" />
+          </label>
+          <label class="full">
+            <span>Department / Filter Category</span>
+            <select id="fieldMemberCategory">
+              <option value="leadership">Core Leadership</option>
+              <option value="finance">Finance &amp; Admin</option>
+              <option value="procession">Garland, DJ &amp; Fireworks</option>
+              <option value="volunteers">Volunteers</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="cancelMemberBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Member</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Member Logs & Audit Modal (opens when clicking a Member's Name) -->
+  <div class="modal" id="memberLogsModal" aria-hidden="true" role="dialog" aria-labelledby="memberLogsModalTitle">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-head">
+        <div>
+          <h3 id="memberLogsModalTitle">Member Logs</h3>
+          <p class="helper-text" id="memberLogsModalSub" style="margin-top: 0.15rem;"></p>
+        </div>
+        <button type="button" class="icon-close" id="closeMemberLogsModal" aria-label="Close logs modal">×</button>
+      </div>
+
+      <div class="ml-subtabs" role="tablist" aria-label="Member log tabs">
+        <button type="button" class="ml-subtab active" data-ml-modal-tab="details">📝 Member Logs Details</button>
+        <button type="button" class="ml-subtab" data-ml-modal-tab="audit">📊 View Audit Logs</button>
+      </div>
+
+      <div id="mlModalDetailsPane">
+        <div class="ml-panel-head">
+          <span class="helper-text" style="margin-top: 0;">Field-level Created and Updated log for this member.</span>
+          <span class="ml-log-count" id="mlLogsCount">0 logs</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Sr.No.</th>
+                <th>Date/Time</th>
+                <th>Field</th>
+                <th>Previous Value</th>
+                <th>Current Value</th>
+                <th>Action</th>
+                <th>By User</th>
+                <th>User Role</th>
+              </tr>
+            </thead>
+            <tbody id="mlLogsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="mlModalAuditPane" class="hidden">
+        <div class="ml-panel-head">
+          <span class="helper-text" style="margin-top: 0;">Audit history for this member.</span>
+          <span class="ml-log-count" id="mlAuditCount">0 entries</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Sr.No.</th>
+                <th>Date/Time</th>
+                <th>Action</th>
+                <th>By User</th>
+                <th>User Role</th>
+              </tr>
+            </thead>
+            <tbody id="mlAuditTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Expense Payment Logs Modal (Advance / Partial / Final) -->
+  <div class="modal" id="expenseLogsModal" aria-hidden="true" role="dialog" aria-labelledby="expenseLogsModalTitle">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-head">
+        <div>
+          <h3 id="expenseLogsModalTitle">Expense Payment Logs</h3>
+          <p class="helper-text" id="expenseLogsModalSub" style="margin-top: 0.15rem;"></p>
+        </div>
+        <button type="button" class="icon-close" id="closeExpenseLogsModal" aria-label="Close expense logs modal">×</button>
+      </div>
+
+      <div class="exp-stats" style="margin-bottom: 1rem;">
+        <div class="ml-stat">
+          <span class="ml-stat-label">Total Cost</span>
+          <strong id="expLogTotalCost">₹0</strong>
+        </div>
+        <div class="ml-stat exp-balance-positive">
+          <span class="ml-stat-label">Total Paid</span>
+          <strong id="expLogTotalPaid">₹0</strong>
+        </div>
+        <div class="ml-stat" id="expLogDueCard">
+          <span class="ml-stat-label">Remaining Due</span>
+          <strong id="expLogRemaining">₹0</strong>
+        </div>
+      </div>
+
+      <form id="expenseLogForm" class="card" style="padding: 1rem; margin-bottom: 1rem; background: #fffaf3;">
+        <div class="members-form-grid" style="grid-template-columns: 1fr 1fr 1fr 1.4fr;">
+          <label>
+            <span>Payment Type *</span>
+            <select id="expLogType" required>
+              <option value="Advance">Advance</option>
+              <option value="Partial">Partial</option>
+              <option value="Final">Final</option>
+            </select>
+          </label>
+          <label>
+            <span>Amount Paid (₹) *</span>
+            <div class="currency-input">
+              <span class="currency-prefix">₹</span>
+              <input type="number" id="expLogAmount" min="1" step="1" required placeholder="2000" />
+            </div>
+          </label>
+          <label>
+            <span>Payment Mode *</span>
+            <select id="expLogMode" required>
+              <option value="Cash">Cash</option>
+              <option value="GPay">GPay</option>
+              <option value="Both">Both</option>
+            </select>
+          </label>
+          <label>
+            <span>Note (Optional)</span>
+            <input type="text" id="expLogNote" placeholder="e.g. Advance paid to vendor" />
+          </label>
+        </div>
+        <div class="ml-form-actions">
+          <button type="submit" class="btn btn-primary btn-sm">+ Add Payment Log</button>
+        </div>
+      </form>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Sr.No.</th>
+              <th>Date/Time</th>
+              <th>Type</th>
+              <th>Amount Paid</th>
+              <th>Mode</th>
+              <th>Note</th>
+              <th>By User</th>
+              <th>User Role</th>
+              <th class="col-actions">Action</th>
+            </tr>
+          </thead>
+          <tbody id="expenseLogsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

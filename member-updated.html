@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Member Updated — Bhoir Ali Boys Admin</title>
+
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="admin.css" />
+  <style>
+    .confirm-wrap {
+      max-width: 680px;
+      margin: 2.5rem auto;
+      padding: 0 1rem;
+    }
+    .confirm-card {
+      padding: 2rem;
+      text-align: center;
+    }
+    .confirm-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      background: #dcfce7;
+      color: #166534;
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+    }
+    .confirm-card h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      color: var(--primary-dark);
+      font-size: 1.75rem;
+      margin-bottom: 0.3rem;
+    }
+    .confirm-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1.4rem;
+    }
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      margin-bottom: 1.15rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .summary-table th,
+    .summary-table td {
+      padding: 0.65rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .summary-table th {
+      width: 40%;
+      background: #fff8ee;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .summary-table tr:last-child th,
+    .summary-table tr:last-child td {
+      border-bottom: none;
+    }
+    .changes-box {
+      text-align: left;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      font-size: 0.84rem;
+      margin-bottom: 1.4rem;
+    }
+    .changes-box ul {
+      margin: 0.35rem 0 0 1.2rem;
+    }
+    .confirm-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="admin-topbar">
+    <div class="topbar-brand">
+      <img src="images/logo.png" alt="Logo" />
+      <div>
+        <strong>Bhoir Ali Boys</strong>
+        <small>Update Confirmation</small>
+      </div>
+    </div>
+  </header>
+
+  <main class="confirm-wrap">
+    <div class="card confirm-card" id="confirmCard">
+      <div class="confirm-icon" aria-hidden="true">✓</div>
+      <h1>Entry Updated Successfully</h1>
+      <p class="confirm-sub" id="confirmSub">Your changes have been saved and recorded in Member Logs Details &amp; View Audit Logs.</p>
+
+      <table class="summary-table" id="summaryTable"></table>
+
+      <div class="changes-box" id="changesBox" style="display: none;">
+        <strong>Recorded Changes:</strong>
+        <ul id="changesList"></ul>
+      </div>
+
+      <div class="confirm-actions">
+        <a id="backToListBtn" href="admin.html?tab=members-list" class="btn btn-primary btn-sm">← Back to Members List</a>
+        <a id="viewLogsBtn" href="admin.html?tab=members-list" class="btn btn-secondary btn-sm">📝 Member Logs Details</a>
+        <a id="viewAuditBtn" href="admin.html?tab=members-list" class="btn btn-ghost btn-sm">📊 View Audit Logs</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const LAST_UPDATE_KEY = "bab_last_member_update_v1";
+    const params = new URLSearchParams(window.location.search);
+    const listId = params.get("list");
+
+    let info = null;
+    try {
+      info = JSON.parse(localStorage.getItem(LAST_UPDATE_KEY) || "null");
+    } catch {
+      info = null;
+    }
+
+    const activeListId = listId || (info && info.listId);
+    const memberIndexParam = params.get("index");
+    if (activeListId) {
+      const base = `admin.html?tab=members-list&list=${encodeURIComponent(activeListId)}`;
+      const memberSuffix = memberIndexParam !== null ? `&member=${encodeURIComponent(memberIndexParam)}` : "";
+      document.getElementById("backToListBtn").href = `${base}&view=table`;
+      document.getElementById("viewLogsBtn").href = `${base}&view=logs${memberSuffix}`;
+      document.getElementById("viewAuditBtn").href = `${base}&view=audit${memberSuffix}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    if (info && info.updated) {
+      const timeLabel = info.timestamp
+        ? new Date(info.timestamp)
+            .toLocaleString("en-IN", {
+              day: "numeric",
+              month: "short",
+              year: "numeric",
+              hour: "2-digit",
+              minute: "2-digit",
+              second: "2-digit",
+              hour12: true
+            })
+            .replace(/\b(am|pm)\b/gi, (m) => m.toUpperCase())
+        : "";
+
+      document.getElementById("confirmSub").textContent =
+        `List: ${info.listName || "Members List"} · Updated on ${timeLabel}`;
+
+      const amount = Number(info.updated.contribution) || 0;
+      document.getElementById("summaryTable").innerHTML = `
+        <tr><th>Sr No.</th><td><strong>${escapeHtml(info.srNo)}</strong></td></tr>
+        <tr><th>Member's Name</th><td>${escapeHtml(info.updated.name)}</td></tr>
+        <tr><th>T-Shirt Size</th><td><span class="pill-size">${escapeHtml(info.updated.tshirtSize)}</span></td></tr>
+        <tr><th>Payment Mode</th><td><span class="pill-pay ${(info.updated.paymentMode || "").toLowerCase()}">${escapeHtml(info.updated.paymentMode)}</span></td></tr>
+        <tr><th>Contribution</th><td><span class="amount-pill">₹${amount.toLocaleString("en-IN")}</span></td></tr>
+      `;
+
+      if (Array.isArray(info.changes) && info.changes.length) {
+        const listEl = document.getElementById("changesList");
+        listEl.innerHTML = info.changes.map((c) => `<li>${escapeHtml(c)}</li>`).join("");
+        document.getElementById("changesBox").style.display = "block";
+      }
+    }
+  </script>
+</body>
+</html>

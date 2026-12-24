@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Edit Member — Bhoir Ali Boys Admin</title>
+
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="admin.css" />
+  <style>
+    .edit-page-wrap {
+      max-width: 680px;
+      margin: 2.2rem auto;
+      padding: 0 1rem;
+    }
+    .edit-page-card {
+      padding: 1.8rem;
+    }
+    .edit-page-card h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      color: var(--primary-dark);
+      font-size: 1.7rem;
+      margin-bottom: 0.25rem;
+    }
+    .edit-page-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 1.4rem;
+    }
+    .edit-page-actions {
+      display: flex;
+      gap: 0.7rem;
+      justify-content: flex-end;
+      margin-top: 1.4rem;
+      flex-wrap: wrap;
+    }
+    .missing-box {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="admin-topbar">
+    <div class="topbar-brand">
+      <img src="images/logo.png" alt="Logo" />
+      <div>
+        <strong>Bhoir Ali Boys</strong>
+        <small>Edit Member Entry</small>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <a id="topBackBtn" href="admin.html" class="btn btn-ghost btn-sm">← Back to List</a>
+    </div>
+  </header>
+
+  <main class="edit-page-wrap">
+    <div class="card edit-page-card" id="editCard">
+      <h1 id="pageTitle">Edit Member Entry</h1>
+      <p class="edit-page-sub" id="pageSub">Update the member details below. Changes will be saved and logged automatically.</p>
+
+      <form id="editMemberForm" class="form-grid">
+        <label class="full">
+          <span>Member's Name *</span>
+          <input type="text" id="editName" required placeholder="Enter full name" />
+        </label>
+        <label>
+          <span>T-Shirt Size *</span>
+          <input type="text" id="editSize" required maxlength="20" placeholder="e.g. M, L, XL, 40, 42" />
+        </label>
+        <label>
+          <span>Payment Mode *</span>
+          <select id="editPayment" required>
+            <option value="">Select mode</option>
+            <option value="Cash">Cash</option>
+            <option value="GPay">GPay</option>
+            <option value="Both">Both</option>
+          </select>
+        </label>
+        <label class="full">
+          <span>Contribution (₹) *</span>
+          <div class="currency-input">
+            <span class="currency-prefix">₹</span>
+            <input type="number" id="editContribution" min="0" step="1" required placeholder="500" />
+          </div>
+        </label>
+
+        <div class="edit-page-actions full">
+          <a id="cancelEditLink" href="admin.html" class="btn btn-ghost">Cancel</a>
+          <button type="submit" class="btn btn-primary">💾 Update Entry</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "bab_site_data_v1";
+    const LAST_UPDATE_KEY = "bab_last_member_update_v1";
+    const params = new URLSearchParams(window.location.search);
+    const listId = params.get("list");
+    const memberIndex = Number(params.get("index"));
+
+    const backUrl = listId
+      ? `admin.html?tab=members-list&list=${encodeURIComponent(listId)}&view=table`
+      : "admin.html?tab=members-list";
+
+    document.getElementById("topBackBtn").href = backUrl;
+    document.getElementById("cancelEditLink").href = backUrl;
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    const data = loadState();
+    const lists = Array.isArray(data.memberLists) ? data.memberLists : [];
+    const activeList = lists.find((l) => l.id === listId);
+    const member = activeList && Array.isArray(activeList.members) ? activeList.members[memberIndex] : null;
+
+    if (!activeList || !member) {
+      document.getElementById("editCard").innerHTML = `
+        <div class="missing-box">
+          <h2>Member Entry Not Found</h2>
+          <p style="margin: 0.6rem 0 1.2rem;">This entry may have been removed or the link is incomplete.</p>
+          <a href="admin.html?tab=members-list" class="btn btn-primary btn-sm">← Go to Members List</a>
+        </div>
+      `;
+    } else {
+      document.getElementById("pageTitle").textContent = `Edit Member — Sr No. ${memberIndex + 1}`;
+      document.getElementById("pageSub").textContent = `List: ${activeList.name} · Updating will automatically record a log entry.`;
+
+      document.getElementById("editName").value = member.name || "";
+      document.getElementById("editSize").value = member.tshirtSize || "";
+      document.getElementById("editPayment").value = member.paymentMode || "";
+      document.getElementById("editContribution").value = member.contribution ?? 0;
+
+      document.getElementById("editMemberForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const previous = {
+          name: member.name || "",
+          tshirtSize: member.tshirtSize || "",
+          paymentMode: member.paymentMode || "",
+          contribution: Number(member.contribution) || 0
+        };
+        const updated = {
+          name: document.getElementById("editName").value.trim(),
+          tshirtSize: document.getElementById("editSize").value.trim(),
+          paymentMode: document.getElementById("editPayment").value,
+          contribution: Number(document.getElementById("editContribution").value) || 0
+        };
+
+        const changes = [];
+        const fieldChanges = [];
+        const fmtAmt = (v) => `₹${(Number(v) || 0).toLocaleString("en-IN")}`;
+        if (previous.name !== updated.name) {
+          changes.push(`Name: "${previous.name}" → "${updated.name}"`);
+          fieldChanges.push({ field: "Member's Name", prev: previous.name, curr: updated.name });
+        }
+        if (previous.tshirtSize !== updated.tshirtSize) {
+          changes.push(`T-Shirt Size: "${previous.tshirtSize}" → "${updated.tshirtSize}"`);
+          fieldChanges.push({ field: "T-Shirt Size", prev: previous.tshirtSize, curr: updated.tshirtSize });
+        }
+        if (previous.paymentMode !== updated.paymentMode) {
+          changes.push(`Payment Mode: "${previous.paymentMode}" → "${updated.paymentMode}"`);
+          fieldChanges.push({ field: "Payment Mode", prev: previous.paymentMode, curr: updated.paymentMode });
+        }
+        if (previous.contribution !== updated.contribution) {
+          changes.push(`Contribution: ${fmtAmt(previous.contribution)} → ${fmtAmt(updated.contribution)}`);
+          fieldChanges.push({ field: "Contribution", prev: fmtAmt(previous.contribution), curr: fmtAmt(updated.contribution) });
+        }
+
+        if (!member.id) {
+          member.id = `mem_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+        }
+        const memberId = member.id;
+        updated.id = memberId;
+
+        // Save updated member & record log linked strictly to unique memberId
+        activeList.members[memberIndex] = updated;
+        if (!Array.isArray(activeList.logs)) activeList.logs = [];
+        const timestamp = new Date().toISOString();
+        activeList.logs.unshift({
+          id: `log_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          memberId,
+          action: "Updated",
+          timestamp,
+          name: updated.name,
+          tshirtSize: updated.tshirtSize,
+          paymentMode: updated.paymentMode,
+          contribution: updated.contribution,
+          changes,
+          fieldChanges
+        });
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        localStorage.setItem(
+          LAST_UPDATE_KEY,
+          JSON.stringify({
+            listId: activeList.id,
+            listName: activeList.name,
+            srNo: memberIndex + 1,
+            timestamp,
+            updated,
+            changes
+          })
+        );
+
+        // Redirect to confirmation page
+        window.location.href = `member-updated.html?list=${encodeURIComponent(activeList.id)}&index=${memberIndex}`;
+      });
+    }
+  </script>
+</body>
+</html>
