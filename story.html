@@ -139,6 +139,34 @@
       font-size: 0.82rem;
       color: #9be8a8;
       min-height: 1.1rem;
+      word-break: break-word;
+    }
+    .status.error {
+      color: #ffb3a7;
+    }
+    .save-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(8, 2, 2, 0.94);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      padding: 1rem;
+      text-align: center;
+    }
+    .save-modal.open { display: flex; }
+    .save-modal img {
+      max-height: 76dvh;
+      max-width: 92vw;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 209, 102, 0.55);
+    }
+    .save-modal p {
+      font-size: 0.88rem;
+      color: #ffe8b0;
     }
   </style>
 </head>
@@ -183,6 +211,14 @@
         📥 Download Story PNG (1080×1920)
       </button>
 
+      <button type="button" class="btn btn-outline" id="shareBtn" hidden>
+        📤 Share / Save to Instagram
+      </button>
+
+      <button type="button" class="btn btn-outline" id="previewSaveBtn">
+        🖼️ Open Image (Long-Press to Save)
+      </button>
+
       <button type="button" class="btn btn-outline" id="copyUrlBtn">
         📋 Copy Website URL
       </button>
@@ -202,6 +238,13 @@
     </div>
   </div>
 
+  <!-- Fallback Long-Press Save Modal (for iOS / in-app browsers) -->
+  <div class="save-modal" id="saveModal" aria-hidden="true">
+    <p>Press &amp; hold the image below → <strong>Save Image</strong> / <strong>Download</strong></p>
+    <img id="saveModalImg" alt="Bhoir Ali Boys Instagram Story Poster" />
+    <button type="button" class="btn btn-outline" id="closeSaveModalBtn">Close</button>
+  </div>
+
   <script>
     const LIVE_URL = "https://chinmay1111.github.io/BABW/";
     const canvas = document.getElementById("storyCanvas");
@@ -215,16 +258,51 @@
     const bgPhotoToggle = document.getElementById("bgPhotoToggle");
     const showUrlTextToggle = document.getElementById("showUrlTextToggle");
     const downloadBtn = document.getElementById("downloadBtn");
+    const shareBtn = document.getElementById("shareBtn");
+    const previewSaveBtn = document.getElementById("previewSaveBtn");
+    const saveModal = document.getElementById("saveModal");
+    const saveModalImg = document.getElementById("saveModalImg");
+    const closeSaveModalBtn = document.getElementById("closeSaveModalBtn");
     const copyUrlBtn = document.getElementById("copyUrlBtn");
     const statusMsg = document.getElementById("statusMsg");
 
-    function loadImg(src) {
+    function setStatus(msg, isError = false) {
+      statusMsg.textContent = msg;
+      statusMsg.classList.toggle("error", isError);
+    }
+
+    // Load images cleanly without unnecessary crossOrigin flags that taint/block SVGs or local files
+    async function loadImg(src) {
+      const isHttp = location.protocol === "http:" || location.protocol === "https:";
+      let imgSrc = src;
+      let revokeUrl = null;
+
+      // Inlining SVG assets via Blob URL prevents SVG taint on Safari/older Chromium
+      if (isHttp && src.endsWith(".svg")) {
+        try {
+          const res = await fetch(src);
+          if (res.ok) {
+            const svgText = await res.text();
+            const svgBlob = new Blob([svgText], { type: "image/svg+xml;charset=utf-8" });
+            imgSrc = URL.createObjectURL(svgBlob);
+            revokeUrl = imgSrc;
+          }
+        } catch {
+          // Fall back to direct URL
+        }
+      }
+
       return new Promise((resolve) => {
         const img = new Image();
-        img.crossOrigin = "anonymous";
-        img.onload = () => resolve(img);
-        img.onerror = () => resolve(null);
-        img.src = src;
+        img.onload = () => {
+          if (revokeUrl) setTimeout(() => URL.revokeObjectURL(revokeUrl), 5000);
+          resolve(img);
+        };
+        img.onerror = () => {
+          if (revokeUrl) URL.revokeObjectURL(revokeUrl);
+          resolve(null);
+        };
+        img.src = imgSrc;
       });
     }
 
@@ -536,9 +614,50 @@
       ctx.restore();
     }
 
+    function exportCanvasBlob() {
+      return new Promise((resolve, reject) => {
+        try {
+          if (canvas.toBlob) {
+            canvas.toBlob((blob) => {
+              if (blob) resolve(blob);
+              else reject(new Error("Could not create PNG blob."));
+            }, "image/png");
+          } else {
+            const dataUrl = canvas.toDataURL("image/png");
+            fetch(dataUrl).then((r) => r.blob()).then(resolve).catch(reject);
+          }
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    async function showSavePreview() {
+      try {
+        const blob = await exportCanvasBlob();
+        const url = URL.createObjectURL(blob);
+        saveModalImg.src = url;
+        saveModal.classList.add("open");
+        saveModal.setAttribute("aria-hidden", "false");
+        setStatus("✓ Long-press the image to save!");
+      } catch (err) {
+        if (location.protocol === "file:") {
+          setStatus("Open https://chinmay1111.github.io/BABW/story.html (or http://localhost:8000/story.html) to download.", true);
+        } else {
+          setStatus("Unable to export image: " + (err?.message || "unknown error"), true);
+        }
+      }
+    }
+
     async function init() {
-      await document.fonts.ready;
-      const [logo, toran, ladi, tassel, group] = await Promise.all([
+      setStatus("Loading poster assets…");
+      // Don't hang forever if Google Fonts is slow on mobile data
+      const fontReady = Promise.race([
+        document.fonts ? document.fonts.ready : Promise.resolve(),
+        new Promise((r) => setTimeout(r, 2000))
+      ]);
+      const [, logo, toran, ladi, tassel, group] = await Promise.all([
+        fontReady,
         loadImg("images/logo.png"),
         loadImg("images/garland-toran.svg"),
         loadImg("images/garland-ladi.svg"),
@@ -547,6 +666,20 @@
       ]);
       assets = { logo, toran, ladi, tassel, group };
       drawPoster();
+      setStatus("✓ Ready to download!");
+
+      // Show native mobile Share / Save button when supported
+      if (navigator.share && navigator.canShare) {
+        try {
+          const testBlob = await exportCanvasBlob();
+          const testFile = new File([testBlob], "Bhoir-Ali-Boys-Instagram-Story.png", { type: "image/png" });
+          if (navigator.canShare({ files: [testFile] })) {
+            shareBtn.hidden = false;
+          }
+        } catch {
+          // Leave share button hidden if unsupported or tainted
+        }
+      }
     }
 
     [subtitleInput, highlightsInput, stickerTextInput, bgPhotoToggle, showUrlTextToggle].forEach((el) => {
@@ -554,24 +687,64 @@
       el.addEventListener("change", drawPoster);
     });
 
-    downloadBtn.addEventListener("click", () => {
+    downloadBtn.addEventListener("click", async () => {
+      setStatus("Preparing 1080×1920 PNG…");
       try {
+        const blob = await exportCanvasBlob();
+        const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
+        link.href = url;
         link.download = "Bhoir-Ali-Boys-Instagram-Story.png";
-        link.href = canvas.toDataURL("image/png");
+        document.body.appendChild(link);
         link.click();
-        statusMsg.textContent = "✓ Downloaded 1080×1920 PNG!";
-      } catch {
-        statusMsg.textContent = "Open via http://localhost:8000/story.html or GitHub Pages to download.";
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        setStatus("✓ Downloaded 1080×1920 PNG!");
+      } catch (err) {
+        if (location.protocol === "file:") {
+          setStatus("Browser blocks downloads on file:// — open https://chinmay1111.github.io/BABW/story.html instead!", true);
+        } else {
+          // Automatically open long-press save image modal as fallback
+          await showSavePreview();
+        }
+      }
+    });
+
+    shareBtn.addEventListener("click", async () => {
+      try {
+        const blob = await exportCanvasBlob();
+        const file = new File([blob], "Bhoir-Ali-Boys-Instagram-Story.png", { type: "image/png" });
+        await navigator.share({
+          files: [file],
+          title: "Bhoir Ali Boys — Official Website",
+          text: LIVE_URL
+        });
+        setStatus("✓ Shared!");
+      } catch (err) {
+        if (err?.name !== "AbortError") {
+          setStatus("Share unavailable — use Download or Open Image.", true);
+        }
+      }
+    });
+
+    previewSaveBtn.addEventListener("click", showSavePreview);
+    closeSaveModalBtn.addEventListener("click", () => {
+      saveModal.classList.remove("open");
+      saveModal.setAttribute("aria-hidden", "true");
+    });
+    saveModal.addEventListener("click", (e) => {
+      if (e.target === saveModal) {
+        saveModal.classList.remove("open");
+        saveModal.setAttribute("aria-hidden", "true");
       }
     });
 
     copyUrlBtn.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(LIVE_URL);
-        statusMsg.textContent = "✓ Copied: " + LIVE_URL;
+        setStatus("✓ Copied: " + LIVE_URL);
       } catch {
-        statusMsg.textContent = LIVE_URL;
+        setStatus(LIVE_URL);
       }
     });
 
