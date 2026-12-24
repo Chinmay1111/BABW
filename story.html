@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Instagram Story Poster — Bhoir Ali Boys</title>
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@400;500;600;700&family=Yatra+One&display=swap" rel="stylesheet" />
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Poppins", system-ui, sans-serif;
+      background: #140505;
+      color: #fff6e8;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.5rem 1rem 2.5rem;
+      gap: 1.25rem;
+    }
+    .header {
+      text-align: center;
+      max-width: 560px;
+    }
+    .header h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      color: #ffd97d;
+      margin-bottom: 0.35rem;
+    }
+    .header p {
+      font-size: 0.9rem;
+      color: rgba(255, 238, 214, 0.8);
+    }
+    .layout {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 1.8rem;
+      width: min(980px, 100%);
+    }
+    .preview-shell {
+      width: min(360px, 92vw);
+      aspect-ratio: 9 / 16;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 209, 102, 0.45);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+      background: #3d0808;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .controls {
+      flex: 1 1 280px;
+      max-width: 400px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 209, 102, 0.24);
+      border-radius: 18px;
+      padding: 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .field label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #ffd97d;
+    }
+    .field input,
+    .field select {
+      background: rgba(18, 5, 5, 0.9);
+      color: #fffaf0;
+      border: 1px solid rgba(255, 209, 102, 0.32);
+      border-radius: 10px;
+      padding: 0.6rem 0.8rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.88rem;
+      color: #ffe8c8;
+      cursor: pointer;
+    }
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 0.82rem 1.25rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #ffd166, #f59e0b 55%, #e65100);
+      color: #1c0b05;
+      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.35);
+    }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffe8b0;
+      border: 1px solid rgba(255, 209, 102, 0.35);
+    }
+    .tip {
+      font-size: 0.8rem;
+      color: rgba(255, 238, 214, 0.72);
+      line-height: 1.5;
+      background: rgba(245, 158, 11, 0.09);
+      border: 1px solid rgba(255, 209, 102, 0.2);
+      border-radius: 12px;
+      padding: 0.75rem;
+    }
+    .status {
+      text-align: center;
+      font-size: 0.82rem;
+      color: #9be8a8;
+      min-height: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Instagram Story Poster (1080 × 1920)</h1>
+    <p>Uses your real Bhoir Ali Boys logo, marigold garlands, and crisp Marathi &amp; English typography.</p>
+  </div>
+
+  <div class="layout">
+    <div class="preview-shell">
+      <canvas id="storyCanvas" width="1080" height="1920"></canvas>
+    </div>
+
+    <div class="controls">
+      <div class="field">
+        <label for="subtitleInput">Headline Badge</label>
+        <input type="text" id="subtitleInput" value="OFFICIAL WEBSITE IS NOW LIVE" />
+      </div>
+
+      <div class="field">
+        <label for="highlightsInput">Highlights Line</label>
+        <input type="text" id="highlightsInput" value="Garland Ritual • Dance Reels • Group Photos" />
+      </div>
+
+      <div class="field">
+        <label for="stickerTextInput">Sticker Guide Label</label>
+        <input type="text" id="stickerTextInput" value="TAP LINK BELOW" />
+      </div>
+
+      <label class="toggle-row">
+        <input type="checkbox" id="bgPhotoToggle" checked />
+        Blend Group Photo softly in background
+      </label>
+
+      <label class="toggle-row">
+        <input type="checkbox" id="showUrlTextToggle" />
+        Print website URL on poster (off = clean for IG sticker)
+      </label>
+
+      <button type="button" class="btn btn-primary" id="downloadBtn">
+        📥 Download Story PNG (1080×1920)
+      </button>
+
+      <button type="button" class="btn btn-outline" id="copyUrlBtn">
+        📋 Copy Website URL
+      </button>
+
+      <a href="index.html" class="btn btn-outline">← Back to Website</a>
+
+      <div class="status" id="statusMsg"></div>
+
+      <div class="tip">
+        <strong>How to post on Instagram Story:</strong><br />
+        1. Tap <strong>Download Story PNG</strong>.<br />
+        2. Upload the PNG to your Instagram Story.<br />
+        3. Tap the <strong>Sticker</strong> icon → <strong>Link</strong> → paste:<br />
+        <code>https://chinmay1111.github.io/BABW/</code><br />
+        4. Drop the sticker neatly inside the golden dashed box!
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LIVE_URL = "https://chinmay1111.github.io/BABW/";
+    const canvas = document.getElementById("storyCanvas");
+    const ctx = canvas.getContext("2d");
+    const W = 1080;
+    const H = 1920;
+
+    const subtitleInput = document.getElementById("subtitleInput");
+    const highlightsInput = document.getElementById("highlightsInput");
+    const stickerTextInput = document.getElementById("stickerTextInput");
+    const bgPhotoToggle = document.getElementById("bgPhotoToggle");
+    const showUrlTextToggle = document.getElementById("showUrlTextToggle");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const copyUrlBtn = document.getElementById("copyUrlBtn");
+    const statusMsg = document.getElementById("statusMsg");
+
+    function loadImg(src) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    let assets = { logo: null, toran: null, ladi: null, tassel: null, group: null };
+
+    function drawFirework(cx, cy, radius, color, rays = 26) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      for (let i = 0; i < rays; i++) {
+        const a = (Math.PI * 2 * i) / rays;
+        const len = radius * (0.55 + (i % 3) * 0.22);
+        const grad = ctx.createLinearGradient(0, 0, Math.cos(a) * len, Math.sin(a) * len);
+        grad.addColorStop(0, "rgba(255,248,210,0.0)");
+        grad.addColorStop(0.55, color);
+        grad.addColorStop(1, "rgba(255,255,255,0.92)");
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = i % 2 === 0 ? 3 : 2;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * radius * 0.14, Math.sin(a) * radius * 0.14);
+        ctx.lineTo(Math.cos(a) * len, Math.sin(a) * len);
+        ctx.stroke();
+
+        ctx.fillStyle = "#fff8dc";
+        ctx.beginPath();
+        ctx.arc(Math.cos(a) * len, Math.sin(a) * len, i % 2 === 0 ? 4 : 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function drawRoundRect(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function drawCornerBrackets(margin, size) {
+      ctx.save();
+      ctx.strokeStyle = "rgba(255, 214, 112, 0.55)";
+      ctx.lineWidth = 4;
+      const pts = [
+        [[margin, margin + size], [margin, margin], [margin + size, margin]],
+        [[W - margin - size, margin], [W - margin, margin], [W - margin, margin + size]],
+        [[margin, H - margin - size], [margin, H - margin], [margin + size, H - margin]],
+        [[W - margin - size, H - margin], [W - margin, H - margin], [W - margin, H - margin - size]]
+      ];
+      for (const [p1, p2, p3] of pts) {
+        ctx.beginPath();
+        ctx.moveTo(p1[0], p1[1]);
+        ctx.lineTo(p2[0], p2[1]);
+        ctx.lineTo(p3[0], p3[1]);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawPoster() {
+      // 1. Deep royal crimson-maroon background gradient
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+      bgGrad.addColorStop(0, "#2f0505");
+      bgGrad.addColorStop(0.32, "#630d0d");
+      bgGrad.addColorStop(0.66, "#8c1a10");
+      bgGrad.addColorStop(1, "#330606");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // 2. Optional blended real group photo behind radial glow
+      if (bgPhotoToggle.checked && assets.group) {
+        ctx.save();
+        ctx.globalAlpha = 0.22;
+        const g = assets.group;
+        const scale = Math.max(W / g.width, H / g.height);
+        const dw = g.width * scale;
+        const dh = g.height * scale;
+        ctx.drawImage(g, (W - dw) / 2, (H - dh) / 2, dw, dh);
+        ctx.restore();
+
+        const overlay = ctx.createLinearGradient(0, 0, 0, H);
+        overlay.addColorStop(0, "rgba(42, 6, 6, 0.85)");
+        overlay.addColorStop(0.45, "rgba(78, 12, 10, 0.62)");
+        overlay.addColorStop(1, "rgba(38, 5, 5, 0.94)");
+        ctx.fillStyle = overlay;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      // 3. Radial divine golden spotlight behind logo
+      const halo = ctx.createRadialGradient(W / 2, 610, 40, W / 2, 610, 560);
+      halo.addColorStop(0, "rgba(255, 214, 102, 0.42)");
+      halo.addColorStop(0.42, "rgba(245, 158, 11, 0.16)");
+      halo.addColorStop(1, "rgba(245, 158, 11, 0)");
+      ctx.fillStyle = halo;
+      ctx.fillRect(0, 0, W, H);
+
+      // 4. Festive fireworks bursts
+      ctx.save();
+      ctx.globalAlpha = 0.55;
+      drawFirework(215, 430, 145, "rgba(255,205,90,0.85)", 24);
+      drawFirework(875, 390, 165, "rgba(255,140,60,0.85)", 28);
+      drawFirework(190, 1210, 110, "rgba(255,214,102,0.55)", 20);
+      drawFirework(910, 1290, 120, "rgba(255,120,60,0.55)", 22);
+      ctx.restore();
+
+      // 5. Floating marigold petals & golden sparkles
+      const petals = [
+        [150, 580, 18, 0.4], [930, 620, 16, -0.5], [140, 960, 20, 0.9],
+        [940, 920, 17, 0.2], [260, 1520, 14, -0.4], [840, 1580, 18, 0.7],
+        [340, 320, 12, 0.3], [760, 310, 14, -0.6], [190, 1720, 15, 0.5],
+        [890, 1700, 14, -0.3], [520, 280, 10, 0.8], [620, 1770, 11, -0.2]
+      ];
+      for (const [px, py, r, rot] of petals) {
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate(rot);
+        ctx.globalAlpha = 0.55;
+        ctx.fillStyle = r % 2 === 0 ? "#f59e0b" : "#ff7043";
+        ctx.beginPath();
+        ctx.ellipse(0, 0, r, r * 0.52, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 6. Hanging marigold toran across top + side ladis
+      if (assets.ladi) {
+        const lW = 72;
+        const lH = 216;
+        // Left long strand
+        for (let y = 0; y < lH * 4; y += lH) ctx.drawImage(assets.ladi, 26, y, lW, lH);
+        if (assets.tassel) ctx.drawImage(assets.tassel, 26, lH * 4 - 10, lW, 96);
+        // Right long strand
+        for (let y = 0; y < lH * 4; y += lH) ctx.drawImage(assets.ladi, W - 26 - lW, y, lW, lH);
+        if (assets.tassel) ctx.drawImage(assets.tassel, W - 26 - lW, lH * 4 - 10, lW, 96);
+        // Inner shorter strands
+        for (let y = 0; y < lH * 2; y += lH) {
+          ctx.drawImage(assets.ladi, 96, y, 56, lH);
+          ctx.drawImage(assets.ladi, W - 96 - 56, y, 56, lH);
+        }
+        if (assets.tassel) {
+          ctx.drawImage(assets.tassel, 96, lH * 2 - 8, 56, 75);
+          ctx.drawImage(assets.tassel, W - 96 - 56, lH * 2 - 8, 56, 75);
+        }
+      }
+
+      if (assets.toran) {
+        const tileW = 360;
+        const tileH = 138;
+        for (let x = 0; x < W; x += tileW) {
+          ctx.drawImage(assets.toran, x, 0, tileW, tileH);
+        }
+      }
+
+      // 7. Gold inner frame corner brackets
+      drawCornerBrackets(56, 68);
+
+      // 8. Mantra above logo (clear of IG top bar!)
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#ffd97d";
+      ctx.font = '44px "Yatra One", Georgia, serif';
+      ctx.shadowColor = "rgba(0,0,0,0.6)";
+      ctx.shadowBlur = 16;
+      ctx.fillText("॥ श्री शांतेश्वरी देवी प्रसन्न ॥", W / 2, 345);
+      ctx.restore();
+
+      // 9. Official Circular Logo with Double Gold Ring
+      const logoR = 200;
+      const logoCY = 610;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(W / 2, logoCY, logoR + 18, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(255, 217, 125, 0.4)";
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      ctx.shadowColor = "rgba(0,0,0,0.65)";
+      ctx.shadowBlur = 40;
+      ctx.beginPath();
+      ctx.arc(W / 2, logoCY, logoR, 0, Math.PI * 2);
+      ctx.fillStyle = "#3f0707";
+      ctx.fill();
+      ctx.restore();
+
+      if (assets.logo) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(W / 2, logoCY, logoR, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.drawImage(assets.logo, W / 2 - logoR, logoCY - logoR, logoR * 2, logoR * 2);
+        ctx.restore();
+      }
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(W / 2, logoCY, logoR, 0, Math.PI * 2);
+      ctx.strokeStyle = "#ffd166";
+      ctx.lineWidth = 7;
+      ctx.stroke();
+      ctx.restore();
+
+      // 10. Hero Title: BHOIR ALI BOYS
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.font = '800 104px "Playfair Display", Georgia, serif';
+      const titleGrad = ctx.createLinearGradient(0, 880, 0, 1020);
+      titleGrad.addColorStop(0, "#fffdf5");
+      titleGrad.addColorStop(0.55, "#ffe082");
+      titleGrad.addColorStop(1, "#f59e0b");
+      ctx.fillStyle = titleGrad;
+      ctx.shadowColor = "rgba(0,0,0,0.65)";
+      ctx.shadowBlur = 24;
+      ctx.fillText("BHOIR ALI BOYS", W / 2, 968, W - 160);
+      ctx.restore();
+
+      // Decorative gold divider under title
+      ctx.save();
+      const divGrad = ctx.createLinearGradient(180, 0, W - 180, 0);
+      divGrad.addColorStop(0, "rgba(255,209,102,0)");
+      divGrad.addColorStop(0.5, "rgba(255,209,102,0.95)");
+      divGrad.addColorStop(1, "rgba(255,209,102,0)");
+      ctx.strokeStyle = divGrad;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(180, 1008);
+      ctx.lineTo(W - 180, 1008);
+      ctx.stroke();
+      ctx.restore();
+
+      // 11. Headline Badge Pill
+      const subText = (subtitleInput.value.trim() || "OFFICIAL WEBSITE IS NOW LIVE").toUpperCase();
+      ctx.save();
+      drawRoundRect(150, 1048, W - 300, 86, 43);
+      const pillGrad = ctx.createLinearGradient(150, 1048, W - 150, 1134);
+      pillGrad.addColorStop(0, "#ffd166");
+      pillGrad.addColorStop(0.55, "#f59e0b");
+      pillGrad.addColorStop(1, "#e65100");
+      ctx.fillStyle = pillGrad;
+      ctx.shadowColor = "rgba(245, 158, 11, 0.45)";
+      ctx.shadowBlur = 28;
+      ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#1c0904";
+      ctx.font = '700 34px "Poppins", sans-serif';
+      ctx.fillText(subText, W / 2, 1103, W - 360);
+      ctx.restore();
+
+      // 12. Highlights Line
+      const hlText = highlightsInput.value.trim() || "Garland Ritual • Dance Reels • Group Photos";
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.fillStyle = "rgba(255, 243, 224, 0.92)";
+      ctx.font = '500 32px "Poppins", sans-serif';
+      ctx.fillText(hlText, W / 2, 1212, W - 140);
+      ctx.restore();
+
+      // 13. Clean Instagram Link Sticker Zone (safe above bottom bar!)
+      const stickerText = (stickerTextInput.value.trim() || "TAP LINK BELOW").toUpperCase();
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#ffd97d";
+      ctx.font = '700 30px "Poppins", sans-serif';
+      ctx.fillText(stickerText, W / 2, 1378);
+
+      // Down arrow
+      ctx.strokeStyle = "#ffd97d";
+      ctx.lineWidth = 5;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(W / 2, 1404);
+      ctx.lineTo(W / 2, 1456);
+      ctx.moveTo(W / 2 - 18, 1438);
+      ctx.lineTo(W / 2, 1458);
+      ctx.lineTo(W / 2 + 18, 1438);
+      ctx.stroke();
+
+      // Open dashed sticker slot
+      drawRoundRect(180, 1488, W - 360, 132, 30);
+      ctx.fillStyle = "rgba(20, 4, 4, 0.56)";
+      ctx.fill();
+      ctx.setLineDash([14, 10]);
+      ctx.strokeStyle = "rgba(255, 214, 102, 0.72)";
+      ctx.lineWidth = 4;
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      if (showUrlTextToggle.checked) {
+        ctx.fillStyle = "#fff8e7";
+        ctx.font = '600 31px "Poppins", sans-serif';
+        ctx.fillText("chinmay1111.github.io/BABW/", W / 2, 1566);
+      } else {
+        ctx.fillStyle = "rgba(255, 224, 150, 0.45)";
+        ctx.font = '500 28px "Poppins", sans-serif';
+        ctx.fillText("Place Instagram Link Sticker Here", W / 2, 1565);
+      }
+      ctx.restore();
+
+      // 14. Subtle footer blessing
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.fillStyle = "rgba(255, 217, 125, 0.75)";
+      ctx.font = '34px "Yatra One", Georgia, serif';
+      ctx.fillText("॥ जय शांतेश्वरी देवी ॥", W / 2, 1742);
+      ctx.restore();
+    }
+
+    async function init() {
+      await document.fonts.ready;
+      const [logo, toran, ladi, tassel, group] = await Promise.all([
+        loadImg("images/logo.png"),
+        loadImg("images/garland-toran.svg"),
+        loadImg("images/garland-ladi.svg"),
+        loadImg("images/garland-tassel.svg"),
+        loadImg("images/group-photo.jpg")
+      ]);
+      assets = { logo, toran, ladi, tassel, group };
+      drawPoster();
+    }
+
+    [subtitleInput, highlightsInput, stickerTextInput, bgPhotoToggle, showUrlTextToggle].forEach((el) => {
+      el.addEventListener("input", drawPoster);
+      el.addEventListener("change", drawPoster);
+    });
+
+    downloadBtn.addEventListener("click", () => {
+      try {
+        const link = document.createElement("a");
+        link.download = "Bhoir-Ali-Boys-Instagram-Story.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+        statusMsg.textContent = "✓ Downloaded 1080×1920 PNG!";
+      } catch {
+        statusMsg.textContent = "Open via http://localhost:8000/story.html or GitHub Pages to download.";
+      }
+    });
+
+    copyUrlBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(LIVE_URL);
+        statusMsg.textContent = "✓ Copied: " + LIVE_URL;
+      } catch {
+        statusMsg.textContent = LIVE_URL;
+      }
+    });
+
+    init();
+  </script>
+</body>
+</html>
