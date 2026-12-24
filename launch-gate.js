@@ -136,13 +136,49 @@
       width: min(720px, 100%);
       padding: 2.2rem 1.6rem 2rem;
       border-radius: 26px;
-      border: 1.5px solid rgba(255, 209, 102, 0.42);
-      background: rgba(26, 5, 5, 0.68);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 209, 102, 0.55);
+      background: #2c0606;
       box-shadow:
-        0 28px 80px rgba(0, 0, 0, 0.68),
-        0 0 60px rgba(245, 158, 11, 0.14) inset;
+        0 28px 80px rgba(0, 0, 0, 0.72),
+        0 0 60px rgba(245, 158, 11, 0.16) inset;
+    }
+
+    .lg-card-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      opacity: 0.42;
+      filter: saturate(1.1) contrast(1.06);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .lg-card-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 24%, rgba(245, 158, 11, 0.24), transparent 58%),
+        linear-gradient(180deg, rgba(32, 5, 5, 0.72) 0%, rgba(44, 7, 7, 0.46) 46%, rgba(26, 4, 4, 0.86) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .lg-card > *:not(.lg-card-photo):not(.lg-card-scrim) {
+      position: relative;
+      z-index: 2;
+    }
+
+    .lg-sub {
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+    }
+
+    .lg-box {
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
 
     .lg-logo-wrap {
@@ -321,6 +357,8 @@
     <div class="lg-toran" aria-hidden="true"></div>
     <div class="lg-petals" id="lgPetals" aria-hidden="true"></div>
     <div class="lg-card">
+      <img src="images/group-photo.jpg" alt="" class="lg-card-photo" aria-hidden="true" />
+      <div class="lg-card-scrim" aria-hidden="true"></div>
       <div class="lg-logo-wrap">
         <img src="images/logo.png" alt="Bhoir Ali Boys Logo" class="lg-logo" id="lgLogo" />
       </div>
