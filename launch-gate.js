@@ -55,11 +55,32 @@
       text-align: center;
       color: #fff8e7;
       font-family: "Poppins", system-ui, -apple-system, sans-serif;
-      background:
-        radial-gradient(circle at 50% 28%, rgba(245, 158, 11, 0.28), transparent 55%),
-        linear-gradient(180deg, #2b0505 0%, #640e0e 50%, #240404 100%);
+      background: #2b0505;
       overflow-y: auto;
       transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .lg-bg-photo {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      opacity: 0.34;
+      filter: saturate(1.08) contrast(1.04);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .lg-bg-overlay {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 28%, rgba(245, 158, 11, 0.28), transparent 55%),
+        linear-gradient(180deg, rgba(42, 6, 6, 0.84) 0%, rgba(84, 12, 10, 0.58) 48%, rgba(36, 5, 5, 0.92) 100%);
+      pointer-events: none;
+      z-index: 0;
     }
 
     #babLaunchGate.unlocking {
@@ -295,6 +316,8 @@
   });
 
   gate.innerHTML = `
+    <img src="images/group-photo.jpg" alt="" class="lg-bg-photo" aria-hidden="true" />
+    <div class="lg-bg-overlay" aria-hidden="true"></div>
     <div class="lg-toran" aria-hidden="true"></div>
     <div class="lg-petals" id="lgPetals" aria-hidden="true"></div>
     <div class="lg-card">
