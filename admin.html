@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Admin Panel — Bhoir Ali Boys</title>
 
@@ -476,22 +476,56 @@
 
         <div class="form-grid">
           <label>
-            <span>Full Name *</span>
-            <input type="text" id="fieldMemberName" required placeholder="e.g. Rajesh Bhoir" />
+            <span>Full Name (English)</span>
+            <input type="text" id="fieldMemberName" placeholder="e.g. Rajesh Bhoir" />
+          </label>
+          <div class="mr-name-field">
+            <div class="mr-name-head">
+              <label for="fieldMemberNameMr">Full Name (Marathi / मराठी नाव)</label>
+              <button type="button" class="mr-gen-btn" id="generateMarathiBtn" title="Generate Marathi name from English name">
+                ↻ Generate
+              </button>
+            </div>
+            <input type="text" id="fieldMemberNameMr" lang="mr" placeholder="उदा. राजेश भोईर" />
+            <div class="mr-toggle-row">
+              <label class="mr-switch">
+                <input type="checkbox" id="autoMarathiToggle" checked />
+                <span class="mr-slider" aria-hidden="true"></span>
+                <span class="mr-switch-text">Auto Marathi</span>
+              </label>
+              <span class="mr-status" id="marathiStatus"></span>
+            </div>
+          </div>
+          <label>
+            <span>Designation (English)</span>
+            <input type="text" id="fieldMemberDesignation" placeholder="e.g. President" />
+          </label>
+          <label>
+            <span>Designation (Marathi / Local)</span>
+            <input type="text" id="fieldMemberLocal" lang="mr" placeholder="e.g. अध्यक्ष" />
+          </label>
+          <div class="full mr-quick-wrap">
+            <span class="mr-quick-label">Quick pick Marathi designation:</span>
+            <div class="mr-chip-row" id="mrDesignationChips">
+              <button type="button" class="mr-chip" data-mr="अध्यक्ष" data-en="President">अध्यक्ष</button>
+              <button type="button" class="mr-chip" data-mr="उपाध्यक्ष" data-en="Vice President">उपाध्यक्ष</button>
+              <button type="button" class="mr-chip" data-mr="सचिव" data-en="Secretary">सचिव</button>
+              <button type="button" class="mr-chip" data-mr="खजिनदार" data-en="Treasurer">खजिनदार</button>
+              <button type="button" class="mr-chip" data-mr="हार व पूजा प्रमुख" data-en="Garland & Pooja Head">हार व पूजा प्रमुख</button>
+              <button type="button" class="mr-chip" data-mr="डीजे व साउंड प्रमुख" data-en="DJ & Sound Head">डीजे व साउंड प्रमुख</button>
+              <button type="button" class="mr-chip" data-mr="फटाके व सुरक्षा प्रमुख" data-en="Fireworks & Safety Lead">फटाके व सुरक्षा प्रमुख</button>
+              <button type="button" class="mr-chip" data-mr="सांस्कृतिक समन्वयक" data-en="Dance & Event Lead">सांस्कृतिक समन्वयक</button>
+              <button type="button" class="mr-chip" data-mr="कार्यकर्ता" data-en="Active Member">कार्यकर्ता</button>
+            </div>
+          </div>
+          <label class="full">
+            <span class="helper-text" style="margin: 0;">Fill either English or Marathi (or both) for Name and Designation.</span>
           </label>
           <label>
             <span>Initials (shown if no photo)</span>
             <input type="text" id="fieldMemberInitials" maxlength="3" placeholder="RB" />
           </label>
           <label>
-            <span>Designation (English) *</span>
-            <input type="text" id="fieldMemberDesignation" required placeholder="e.g. President" />
-          </label>
-          <label>
-            <span>Designation (Marathi / Local)</span>
-            <input type="text" id="fieldMemberLocal" placeholder="e.g. अध्यक्ष" />
-          </label>
-          <label class="full">
             <span>Department / Filter Category</span>
             <select id="fieldMemberCategory">
               <option value="leadership">Core Leadership</option>

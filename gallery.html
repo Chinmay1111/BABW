@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Photo &amp; Video Gallery — Bhoir Ali Boys Dharmik Yatra</title>
+  <meta name="description" content="Cinematic photo and video gallery for Bhoir Ali Boys — Shanteshwari Devi Dharmik Yatra featuring sacred garland rituals, group photos, and dance videos." />
+
+  <!-- Favicon & App Icon -->
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="shortcut icon" type="image/png" href="images/favicon.png" />
+  <link rel="apple-touch-icon" href="images/logo.png" />
+  <meta name="theme-color" content="#7a1414" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&family=Yatra+One&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="gallery-page-body">
+  <!-- Decorative top marigold toran strip -->
+  <div class="toran-bar" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="navbar navbar-dark" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html#home" class="brand">
+        <img src="images/logo.png" alt="Bhoir Ali Boys Logo" class="brand-logo" />
+        <span class="brand-text">
+          <strong>Bhoir Ali Boys</strong>
+          <small>Shanteshwari Devi Yatra</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="index.html#home">Home</a>
+        <a href="index.html#about">About Yatra</a>
+        <a href="index.html#rituals">Rituals</a>
+        <a href="index.html#committee">Committee</a>
+        <a href="index.html#group-photo">Group Photo</a>
+        <a href="gallery.html" class="active" aria-current="page">Photo Gallery</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="index.html#home" class="btn-spark btn-home-link">← Home</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" type="button">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Cinematic Photo & Video Gallery (Rockstar-style Showcase) -->
+    <section class="section gallery-cinema gallery-page-top" id="gallery">
+      <div class="gallery-grain" aria-hidden="true"></div>
+      <div class="gallery-ambient" aria-hidden="true"></div>
+      <div class="gallery-toran" aria-hidden="true"></div>
+
+      <div class="container gallery-inner">
+        <div class="gallery-header reveal visible">
+          <span class="cinema-eyebrow">Official Yatra Reel &amp; Archive</span>
+          <h1 class="cinema-title">Photo &amp; Video Gallery</h1>
+          <p class="cinema-subtitle">
+            Experience the sacred garland ritual, grand group photos, and high-energy DJ dance videos
+            in a cinematic showcase.
+          </p>
+        </div>
+
+        <!-- Featured Full-Width Trailer / Reel Stage -->
+        <div class="reel-stage-wrap reveal visible" id="reelStageWrap">
+          <div class="reel-stage" id="reelStage">
+            <div class="reel-stage-media" id="reelStageMedia"></div>
+            <div class="reel-stage-vignette" aria-hidden="true"></div>
+            <div class="reel-scanlines" aria-hidden="true"></div>
+
+            <div class="reel-corner tl" aria-hidden="true"></div>
+            <div class="reel-corner tr" aria-hidden="true"></div>
+            <div class="reel-corner bl" aria-hidden="true"></div>
+            <div class="reel-corner br" aria-hidden="true"></div>
+
+            <div class="reel-top-hud">
+              <span class="reel-tag" id="reelStageTag">★ Main Trailer Reel</span>
+              <span class="reel-counter" id="reelStageCounter">01 / 31</span>
+            </div>
+
+            <button class="reel-nav reel-prev" id="reelPrevBtn" type="button" aria-label="Previous featured item">‹</button>
+            <button class="reel-nav reel-next" id="reelNextBtn" type="button" aria-label="Next featured item">›</button>
+
+            <div class="reel-stage-overlay">
+              <div class="reel-meta">
+                <span class="reel-category" id="reelStageCategory">Dance Videos</span>
+                <h2 class="reel-heading" id="reelStageTitle">Yatra DJ Stage &amp; Gulal Celebration</h2>
+                <p class="reel-desc" id="reelStageDesc">Widescreen highlight reel — Bhoir Ali Boys celebrating Shanteshwari Devi Dharmik Yatra.</p>
+              </div>
+              <div class="reel-controls">
+                <button class="reel-ctrl-btn primary" id="reelWatchBtn" type="button">▶ Watch Fullscreen</button>
+                <button class="reel-ctrl-btn" id="reelPlayPauseBtn" type="button" hidden>⏸ Pause</button>
+                <button class="reel-ctrl-btn" id="reelMuteBtn" type="button" hidden>🔇 Unmute</button>
+              </div>
+            </div>
+
+            <div class="reel-progress" aria-hidden="true">
+              <div class="reel-progress-bar" id="reelProgressBar"></div>
+            </div>
+          </div>
+
+          <!-- Quick Chapter Selector Strip (Rockstar Trailer Switcher) -->
+          <div class="reel-chapters" id="reelChapters" aria-label="Featured reel chapters"></div>
+        </div>
+
+        <!-- Category Filters + Live Media Preview Upload -->
+        <div class="gallery-toolbar reveal visible">
+          <div class="cinema-filters" id="galleryFilters" role="tablist" aria-label="Filter gallery media">
+            <button class="cinema-filter-btn active" data-gallery-filter="all" type="button">
+              All Media <span class="filter-count" data-count-for="all">0</span>
+            </button>
+            <button class="cinema-filter-btn" data-gallery-filter="garland" type="button">
+              Garland Ritual <span class="filter-count" data-count-for="garland">0</span>
+            </button>
+            <button class="cinema-filter-btn" data-gallery-filter="dance" type="button">
+              Dance Videos <span class="filter-count" data-count-for="dance">0</span>
+            </button>
+            <button class="cinema-filter-btn" data-gallery-filter="group" type="button">
+              Group Photos <span class="filter-count" data-count-for="group">0</span>
+            </button>
+          </div>
+
+          <div class="gallery-upload-bar">
+            <select id="galleryUploadCategory" class="cinema-select" aria-label="Category for added files">
+              <option value="garland">Add to: Garland Ritual</option>
+              <option value="dance">Add to: Dance Videos</option>
+              <option value="group">Add to: Group Photos</option>
+            </select>
+            <label class="cinema-upload-btn">
+              ＋ Preview Photos / Videos
+              <input type="file" id="galleryMediaInput" accept="image/*,video/*" multiple hidden />
+            </label>
+          </div>
+        </div>
+
+        <!-- Asymmetric Cinematic Bento Grid -->
+        <div class="cinema-grid" id="cinemaGrid">
+          <!-- Populated dynamically by gallery.js -->
+        </div>
+      </div>
+
+      <!-- Scrolling Cinematic Marquee Ticker -->
+      <div class="cinema-marquee" aria-hidden="true">
+        <div class="cinema-marquee-track">
+          <span>BHOIR ALI BOYS</span><span class="dot">✦</span>
+          <span>SHANTESHWARI DEVI DHARMIK YATRA</span><span class="dot">✦</span>
+          <span>GARLAND RITUAL</span><span class="dot">✦</span>
+          <span>DJ &amp; DANCE PROCESSION</span><span class="dot">✦</span>
+          <span>FIREWORKS &amp; MAHA AARTI</span><span class="dot">✦</span>
+          <span>ONE FAMILY</span><span class="dot">✦</span>
+          <span>BHOIR ALI BOYS</span><span class="dot">✦</span>
+          <span>SHANTESHWARI DEVI DHARMIK YATRA</span><span class="dot">✦</span>
+          <span>GARLAND RITUAL</span><span class="dot">✦</span>
+          <span>DJ &amp; DANCE PROCESSION</span><span class="dot">✦</span>
+          <span>FIREWORKS &amp; MAHA AARTI</span><span class="dot">✦</span>
+          <span>ONE FAMILY</span><span class="dot">✦</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Contact / Footer -->
+  <footer class="footer" id="contact">
+    <div class="container footer-grid">
+      <div class="footer-col footer-brand-col">
+        <div class="footer-brand">
+          <img src="images/logo.png" alt="Bhoir Ali Boys Logo" class="footer-logo" />
+          <h3>Bhoir Ali Boys</h3>
+        </div>
+        <p>
+          Annual Dharmik Yatra dedicated to <strong>Shanteshwari Devi</strong>.
+          Celebrated with sacred garland, DJ procession, dance, and crackers.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="index.html#about">About Yatra</a></li>
+          <li><a href="index.html#rituals">Sacred Rituals</a></li>
+          <li><a href="index.html#committee">Committee Members</a></li>
+          <li><a href="index.html#group-photo">Group Photo</a></li>
+          <li><a href="gallery.html">Photo Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact (Demo)</h4>
+        <ul>
+          <li id="contactLocation">📍 Bhoir Ali, Maharashtra</li>
+          <li id="contactPhone">📞 +91 98XXX XXXXX</li>
+          <li id="contactInstagram">📸 @bhoiraliboys</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>
+          © <span id="yearText"></span> <span id="footerGroupName">Bhoir Ali Boys</span> · Shanteshwari Devi Dharmik Yatra · Demo Website
+          <a href="admin.html" id="hiddenAdminLink" style="display: none; margin-left: 0.75rem; color: #ffd97d; opacity: 0.75;">Admin</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Rockstar-style Fullscreen Cinema Theatre Modal -->
+  <div class="cinema-modal" id="cinemaModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Media theatre viewer">
+    <div class="cinema-modal-backdrop" id="cinemaModalBackdrop"></div>
+    <div class="cinema-modal-shell">
+      <div class="cinema-modal-top">
+        <div class="cinema-modal-info">
+          <span class="cinema-modal-cat" id="cinemaModalCat">Garland Ritual</span>
+          <h3 class="cinema-modal-title" id="cinemaModalTitle">Title</h3>
+        </div>
+        <div class="cinema-modal-actions">
+          <span class="cinema-modal-count" id="cinemaModalCount">01 / 31</span>
+          <button class="cinema-modal-close" id="cinemaModalClose" type="button" aria-label="Close gallery viewer">×</button>
+        </div>
+      </div>
+
+      <div class="cinema-modal-stage">
+        <button class="cinema-modal-nav prev" id="cinemaModalPrev" type="button" aria-label="Previous media">‹</button>
+        <div class="cinema-modal-media" id="cinemaModalMedia"></div>
+        <button class="cinema-modal-nav next" id="cinemaModalNext" type="button" aria-label="Next media">›</button>
+      </div>
+
+      <p class="cinema-modal-caption" id="cinemaModalCaption"></p>
+      <div class="cinema-filmstrip" id="cinemaFilmstrip" aria-label="Gallery thumbnails"></div>
+    </div>
+  </div>
+
+  <script src="gallery.js"></script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Bhoir Ali Boys — Shanteshwari Devi Dharmik Yatra</title>
   <meta name="description" content="Official demo website for Bhoir Ali Boys celebrating the annual Shanteshwari Devi Dharmik Yatra with grand garland procession, DJ, dance, firecrackers, and our dedicated committee." />
 
@@ -40,6 +40,7 @@
         <a href="#rituals">Rituals</a>
         <a href="#committee">Committee</a>
         <a href="#group-photo">Group Photo</a>
+        <a href="gallery.html">Photo Gallery</a>
         <a href="#contact">Contact</a>
       </nav>
 
@@ -60,6 +61,32 @@
   <section class="hero" id="home">
     <canvas id="festiveCanvas" aria-hidden="true"></canvas>
     <div class="hero-glow" aria-hidden="true"></div>
+
+    <!-- Decorative Marigold & Mango-Leaf Garland (Toran) -->
+    <div class="hero-toran" aria-hidden="true"></div>
+
+    <!-- Vertical Hanging Marigold Flower Strings (Ladi) -->
+    <div class="hero-ladi-group left" aria-hidden="true">
+      <div class="ladi ladi-tall">
+        <div class="ladi-strand"></div>
+        <img src="images/garland-tassel.svg" alt="" class="ladi-tassel" />
+      </div>
+      <div class="ladi ladi-short">
+        <div class="ladi-strand"></div>
+        <img src="images/garland-tassel.svg" alt="" class="ladi-tassel" />
+      </div>
+    </div>
+
+    <div class="hero-ladi-group right" aria-hidden="true">
+      <div class="ladi ladi-short">
+        <div class="ladi-strand"></div>
+        <img src="images/garland-tassel.svg" alt="" class="ladi-tassel" />
+      </div>
+      <div class="ladi ladi-tall">
+        <div class="ladi-strand"></div>
+        <img src="images/garland-tassel.svg" alt="" class="ladi-tassel" />
+      </div>
+    </div>
 
     <div class="container hero-content">
       <div class="hero-logo-wrap reveal">
@@ -86,12 +113,12 @@
       <div class="yatra-meta reveal">
         <div class="meta-item">
           <span class="meta-label">Next Yatra</span>
-          <span class="meta-value" id="yatraDateText">Coming Soon</span>
+          <span class="meta-value" id="yatraDateText">To Be Announced Soon</span>
         </div>
         <div class="meta-divider" aria-hidden="true"></div>
         <div class="meta-item">
           <span class="meta-label">Countdown</span>
-          <span class="meta-value" id="countdownText">Update date in script.js</span>
+          <span class="meta-value" id="countdownText">Stay Tuned 🙏</span>
         </div>
       </div>
     </div>
@@ -226,8 +253,7 @@
         <span class="eyebrow">Leadership &amp; Team</span>
         <h2>Our Committee Members</h2>
         <p>
-          Passport-size photo cards organized by designation. Replace the demo images in
-          <code>images/committee/</code> when you share the photos, or click any card to preview a photo.
+          Passport-size photo cards organized by designation. Click any uploaded member photo to view it full size.
         </p>
       </div>
 
@@ -295,8 +321,39 @@
     </div>
   </section>
 
+  <!-- Photo & Video Gallery Teaser Banner (links to gallery.html) -->
+  <section class="section gallery-teaser-section" id="gallery">
+    <div class="container">
+      <div class="gallery-teaser reveal">
+        <div class="gallery-teaser-copy">
+          <span class="cinema-eyebrow">Official Yatra Reel &amp; Archive</span>
+          <h2 class="cinema-title teaser-title">Photo &amp; Video Gallery</h2>
+          <p class="cinema-subtitle">
+            Watch all <strong>20 real yatra videos</strong> and <strong>11 photos</strong> —
+            sacred garland rituals, grand night fireworks, DJ dance reels, and group moments.
+          </p>
+          <div class="teaser-chips">
+            <a href="gallery.html?cat=garland" class="teaser-chip">🌺 Garland Ritual</a>
+            <a href="gallery.html?cat=dance" class="teaser-chip">🎶 Dance Videos (17)</a>
+            <a href="gallery.html?cat=group" class="teaser-chip">📸 Group Photos (8)</a>
+          </div>
+          <a href="gallery.html" class="reel-ctrl-btn primary teaser-cta">
+            🎬 Open Photo &amp; Video Gallery →
+          </a>
+        </div>
+
+        <a href="gallery.html" class="gallery-teaser-stack" aria-label="Open Photo and Video Gallery">
+          <video src="images/gallery/videogallery/VID-20260414-WA0018.mp4" class="stack-img stack-1" muted loop autoplay playsinline preload="metadata" poster="images/group-photo.jpg"></video>
+          <img src="images/gallery/group/IMG-20260412-WA0008.jpg" alt="Sacred Garland Altar" class="stack-img stack-2" />
+          <img src="images/gallery/group/IMG-20260412-WA0089.jpg" alt="Temple Night Celebration" class="stack-img stack-3" />
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- Devotional Banner / Quote -->
   <section class="blessing-banner">
+    <div class="banner-toran" aria-hidden="true"></div>
     <div class="container blessing-inner reveal">
       <span class="blessing-symbol" aria-hidden="true">🙏</span>
       <h2>॥ जय शांतेश्वरी देवी ॥</h2>
@@ -328,6 +385,7 @@
           <li><a href="#rituals">Sacred Rituals</a></li>
           <li><a href="#committee">Committee Members</a></li>
           <li><a href="#group-photo">Group Photo</a></li>
+          <li><a href="gallery.html">Photo Gallery</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -354,9 +412,6 @@
     <button class="lightbox-close" id="lightboxClose" aria-label="Close preview" type="button">×</button>
     <img id="lightboxImg" src="" alt="Full view preview" />
   </div>
-
-  <!-- Hidden file input for previewing any committee passport photo -->
-  <input type="file" id="memberPhotoInput" accept="image/*" hidden />
 
   <script src="script.js"></script>
 </body>

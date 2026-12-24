@@ -27,12 +27,19 @@
   padding: 0;
 }
 
+html {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   font-family: "Poppins", system-ui, -apple-system, sans-serif;
   background: var(--bg);
   color: var(--text);
   line-height: 1.55;
   min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: clip;
 }
 
 code {
@@ -755,7 +762,9 @@ input[type="number"] {
   padding: 1.5rem;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
   max-height: 92vh;
+  max-height: 92dvh;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .modal-head {
@@ -1486,4 +1495,197 @@ input[type="number"] {
     flex-direction: column;
     text-align: center;
   }
+
+  input[type="text"],
+  input[type="number"],
+  input[type="tel"],
+  input[type="password"],
+  input[type="datetime-local"],
+  select,
+  textarea {
+    font-size: 16px; /* Prevents iOS Safari auto-zoom */
+  }
+
+  .modal {
+    padding: 0.65rem;
+    align-items: flex-end;
+  }
+
+  .modal-card {
+    padding: 1.15rem;
+    border-radius: 16px 16px 12px 12px;
+  }
+
+  .modal-actions {
+    flex-direction: column-reverse;
+    gap: 0.55rem;
+  }
+
+  .modal-actions .btn {
+    width: 100%;
+  }
+
+  .mr-name-head,
+  .mr-toggle-row {
+    flex-wrap: wrap;
+  }
+
+  .topbar-inner,
+  .admin-topbar {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+}
+
+/* Marathi Name & Quick Designation Chips */
+.mr-quick-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.mr-quick-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.mr-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.mr-chip {
+  border: 1px solid var(--border);
+  background: #fff9f2;
+  color: var(--primary-dark);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.3rem 0.68rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mr-chip:hover {
+  background: var(--primary);
+  color: #fffaf2;
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.member-name-mr-admin {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-left: 0.35rem;
+}
+
+/* Auto English -> Marathi Name Toggle */
+.mr-name-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.mr-name-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.mr-name-head label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.mr-gen-btn {
+  border: 1px solid var(--border);
+  background: #fff9f2;
+  color: var(--primary-dark);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mr-gen-btn:hover {
+  background: var(--primary);
+  color: #fffaf2;
+  border-color: var(--primary);
+}
+
+.mr-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.1rem;
+}
+
+.form-grid label.mr-switch {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.form-grid label.mr-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.form-grid label.mr-switch span.mr-slider {
+  position: relative;
+  width: 34px;
+  height: 19px;
+  border-radius: 999px;
+  background: #d8c3ab;
+  transition: background 0.22s ease;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.form-grid label.mr-switch span.mr-slider::before {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  left: 2px;
+  top: 2px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: transform 0.22s ease;
+}
+
+.form-grid label.mr-switch input:checked + span.mr-slider {
+  background: var(--primary);
+}
+
+.form-grid label.mr-switch input:checked + span.mr-slider::before {
+  transform: translateX(15px);
+}
+
+.form-grid label.mr-switch span.mr-switch-text {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.mr-status {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--success);
 }

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 64" width="48" height="64" aria-hidden="true">
+  <defs>
+    <linearGradient id="tBell" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff3b0"/>
+      <stop offset="45%" stop-color="#f4c430"/>
+      <stop offset="100%" stop-color="#b8860b"/>
+    </linearGradient>
+    <linearGradient id="tLeaf" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#43a047"/>
+      <stop offset="100%" stop-color="#1b5e20"/>
+    </linearGradient>
+    <radialGradient id="tRose" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ff8a80"/>
+      <stop offset="50%" stop-color="#e53935"/>
+      <stop offset="100%" stop-color="#8e0000"/>
+    </radialGradient>
+  </defs>
+
+  <line x1="24" y1="0" x2="24" y2="28" stroke="#f4c430" stroke-width="2"/>
+  <path d="M24,4 C14,8 7,18 9,25 C16,22 22,13 24,4 Z" fill="url(#tLeaf)"/>
+  <path d="M24,4 C34,8 41,18 39,25 C32,22 26,13 24,4 Z" fill="url(#tLeaf)"/>
+  <circle cx="24" cy="11" r="7.5" fill="url(#tRose)"/>
+  <circle cx="22" cy="9" r="2.2" fill="#ffcdd2" opacity="0.7"/>
+
+  <!-- Ornate golden bell -->
+  <path d="M16,32 C16.5,23 20,20 24,20 C28,20 31.5,23 32,32 L35,36.5 L13,36.5 Z" fill="url(#tBell)"/>
+  <rect x="13" y="34.5" width="22" height="2.4" rx="1.2" fill="#d4af37"/>
+  <circle cx="24" cy="38.5" r="3" fill="#b8860b"/>
+
+  <!-- Crimson silk tassel -->
+  <path d="M22,40 L18,58 M24,40 L24,60 M26,40 L30,58 M20,42 L15,55 M28,42 L33,55" stroke="#c62828" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="24" cy="40" r="2.4" fill="#ffd97d"/>
+</svg>

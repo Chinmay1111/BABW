@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 92" width="240" height="92" aria-hidden="true">
+  <defs>
+    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#43a047"/>
+      <stop offset="55%" stop-color="#2e7d32"/>
+      <stop offset="100%" stop-color="#1b5e20"/>
+    </linearGradient>
+    <linearGradient id="leafGradDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2e7d32"/>
+      <stop offset="100%" stop-color="#144318"/>
+    </linearGradient>
+    <radialGradient id="marigoldYellow" cx="42%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#fff176"/>
+      <stop offset="45%" stop-color="#ffca28"/>
+      <stop offset="80%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </radialGradient>
+    <radialGradient id="marigoldOrange" cx="42%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#ffcc80"/>
+      <stop offset="45%" stop-color="#ff8a3d"/>
+      <stop offset="80%" stop-color="#f4511e"/>
+      <stop offset="100%" stop-color="#bf360c"/>
+    </radialGradient>
+    <radialGradient id="roseRed" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ff8a80"/>
+      <stop offset="45%" stop-color="#e53935"/>
+      <stop offset="100%" stop-color="#8e0000"/>
+    </radialGradient>
+    <linearGradient id="goldBell" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff3b0"/>
+      <stop offset="45%" stop-color="#f4c430"/>
+      <stop offset="100%" stop-color="#b8860b"/>
+    </linearGradient>
+    <linearGradient id="cordGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f6d365"/>
+      <stop offset="100%" stop-color="#b87300"/>
+    </linearGradient>
+
+    <!-- Fluffy marigold flower (yellow) -->
+    <g id="mY">
+      <circle cx="0" cy="-7" r="5" fill="#e69500"/>
+      <circle cx="6.6" cy="-2.2" r="5" fill="#e69500"/>
+      <circle cx="4.1" cy="5.7" r="5" fill="#e69500"/>
+      <circle cx="-4.1" cy="5.7" r="5" fill="#e69500"/>
+      <circle cx="-6.6" cy="-2.2" r="5" fill="#e69500"/>
+      <circle cx="0" cy="0" r="8.8" fill="url(#marigoldYellow)"/>
+      <circle cx="0" cy="-3.5" r="2.6" fill="#fff59d" opacity="0.8"/>
+      <circle cx="3.3" cy="1.2" r="2.4" fill="#ffe082" opacity="0.75"/>
+      <circle cx="-3.3" cy="1.2" r="2.4" fill="#ffe082" opacity="0.75"/>
+      <circle cx="0" cy="0" r="2.2" fill="#d97706"/>
+    </g>
+
+    <!-- Fluffy marigold flower (orange) -->
+    <g id="mO">
+      <circle cx="0" cy="-7" r="5" fill="#c43e00"/>
+      <circle cx="6.6" cy="-2.2" r="5" fill="#c43e00"/>
+      <circle cx="4.1" cy="5.7" r="5" fill="#c43e00"/>
+      <circle cx="-4.1" cy="5.7" r="5" fill="#c43e00"/>
+      <circle cx="-6.6" cy="-2.2" r="5" fill="#c43e00"/>
+      <circle cx="0" cy="0" r="8.8" fill="url(#marigoldOrange)"/>
+      <circle cx="0" cy="-3.5" r="2.6" fill="#ffd180" opacity="0.8"/>
+      <circle cx="3.3" cy="1.2" r="2.4" fill="#ffab40" opacity="0.75"/>
+      <circle cx="-3.3" cy="1.2" r="2.4" fill="#ffab40" opacity="0.75"/>
+      <circle cx="0" cy="0" r="2.2" fill="#a52707"/>
+    </g>
+
+    <!-- Mango leaf pointing downward -->
+    <g id="mangoLeaf">
+      <path d="M0,0 C9,10 10,27 0,40 C-10,27 -9,10 0,0 Z" fill="url(#leafGrad)"/>
+      <path d="M0,2 L0,38" stroke="#81c784" stroke-width="0.9" opacity="0.65"/>
+      <path d="M0,12 L4,17 M0,19 L4.5,24 M0,12 L-4,17 M0,19 L-4.5,24" stroke="#66bb6a" stroke-width="0.65" opacity="0.45"/>
+    </g>
+
+    <!-- Hanging tassel drop with jasmine, marigold, rose & bell -->
+    <g id="drop">
+      <line x1="0" y1="4" x2="0" y2="70" stroke="#f4c430" stroke-width="1.6"/>
+      <circle cx="0" cy="24" r="3.4" fill="#fffdf7" stroke="#e6dcc5" stroke-width="0.7"/>
+      <use href="#mO" transform="translate(0,37) scale(0.82)"/>
+      <circle cx="0" cy="49" r="3.2" fill="#fffdf7" stroke="#e6dcc5" stroke-width="0.7"/>
+      <circle cx="0" cy="57" r="5.5" fill="url(#roseRed)"/>
+      <circle cx="-1.2" cy="55.6" r="1.8" fill="#ffcdd2" opacity="0.7"/>
+      <!-- Golden bell -->
+      <path d="M-5.5,73 C-5,66 -2.5,63 0,63 C2.5,63 5,66 5.5,73 L7,76 L-7,76 Z" fill="url(#goldBell)"/>
+      <circle cx="0" cy="77.2" r="2.2" fill="#b8860b"/>
+    </g>
+
+    <!-- Center shorter bell drop -->
+    <g id="shortDrop">
+      <line x1="0" y1="46" x2="0" y2="72" stroke="#f4c430" stroke-width="1.5"/>
+      <circle cx="0" cy="58" r="3.1" fill="#fffdf7" stroke="#e6dcc5" stroke-width="0.7"/>
+      <circle cx="0" cy="65" r="4.6" fill="url(#roseRed)"/>
+      <path d="M-4.5,76 C-4,70.5 -2,68 0,68 C2,68 4,70.5 4.5,76 L5.8,78.5 L-5.8,78.5 Z" fill="url(#goldBell)"/>
+      <circle cx="0" cy="79.8" r="1.9" fill="#b8860b"/>
+    </g>
+  </defs>
+
+  <!-- Braided golden top cord -->
+  <rect x="0" y="0" width="240" height="6" fill="url(#cordGrad)"/>
+  <line x1="0" y1="3" x2="240" y2="3" stroke="#8e1717" stroke-width="1.2" stroke-dasharray="6 5" opacity="0.6"/>
+
+  <!-- Mango leaves row behind flowers -->
+  <use href="#mangoLeaf" transform="translate(26,5) rotate(12) scale(0.92)"/>
+  <use href="#mangoLeaf" transform="translate(60,5) rotate(6) scale(1)"/>
+  <use href="#mangoLeaf" transform="translate(92,5) rotate(2) scale(0.94)"/>
+  <use href="#mangoLeaf" transform="translate(120,5) scale(1.06)"/>
+  <use href="#mangoLeaf" transform="translate(148,5) rotate(-2) scale(0.94)"/>
+  <use href="#mangoLeaf" transform="translate(180,5) rotate(-6) scale(1)"/>
+  <use href="#mangoLeaf" transform="translate(214,5) rotate(-12) scale(0.92)"/>
+
+  <!-- Scalloped hanging thread for main garland swag -->
+  <path d="M0,12 Q60,58 120,12 Q180,58 240,12" fill="none" stroke="#c89100" stroke-width="2.2"/>
+
+  <!-- Seamless center peak & edge drops -->
+  <use href="#drop" transform="translate(0,0)"/>
+  <use href="#drop" transform="translate(240,0)"/>
+  <use href="#shortDrop" transform="translate(60,0)"/>
+  <use href="#shortDrop" transform="translate(180,0)"/>
+  <use href="#drop" transform="translate(120,0)"/>
+
+  <!-- Left swag flowers (0 -> 120) -->
+  <use href="#mO" transform="translate(17,22) scale(0.95)"/>
+  <use href="#mY" transform="translate(36,32) scale(1.02)"/>
+  <use href="#mO" transform="translate(60,36) scale(1.08)"/>
+  <use href="#mY" transform="translate(84,32) scale(1.02)"/>
+  <use href="#mO" transform="translate(103,22) scale(0.95)"/>
+
+  <!-- Right swag flowers (120 -> 240) -->
+  <use href="#mO" transform="translate(137,22) scale(0.95)"/>
+  <use href="#mY" transform="translate(156,32) scale(1.02)"/>
+  <use href="#mO" transform="translate(180,36) scale(1.08)"/>
+  <use href="#mY" transform="translate(204,32) scale(1.02)"/>
+  <use href="#mO" transform="translate(223,22) scale(0.95)"/>
+
+  <!-- Top anchor rosettes at seams (0, 120, 240) -->
+  <use href="#mY" transform="translate(0,11) scale(1.12)"/>
+  <use href="#mY" transform="translate(240,11) scale(1.12)"/>
+  <use href="#mY" transform="translate(120,11) scale(1.12)"/>
+</svg>

@@ -4,8 +4,9 @@
    ========================================================== */
 
 // 1. Set your upcoming Yatra date here (YYYY-MM-DDTHH:MM:SS)
+//    Leave empty ("") to show "To Be Announced Soon"
 //    Example: "2027-02-15T09:00:00"
-let YATRA_DATE = "2027-01-26T09:00:00";
+let YATRA_DATE = "";
 
 // 2. Committee members list — replace names and drop passport photos
 //    into `images/committee/<file>` to auto-display them!
@@ -124,8 +125,18 @@ const yatraDateText = document.getElementById("yatraDateText");
 const countdownText = document.getElementById("countdownText");
 
 function updateCountdown() {
+  if (!YATRA_DATE) {
+    yatraDateText.textContent = "To Be Announced Soon";
+    countdownText.textContent = "Stay Tuned 🙏";
+    return;
+  }
+
   const target = new Date(YATRA_DATE);
-  if (Number.isNaN(target.getTime())) return;
+  if (Number.isNaN(target.getTime())) {
+    yatraDateText.textContent = "To Be Announced Soon";
+    countdownText.textContent = "Stay Tuned 🙏";
+    return;
+  }
 
   yatraDateText.textContent = target.toLocaleDateString("en-IN", {
     day: "numeric",
@@ -152,11 +163,38 @@ updateCountdown();
 setInterval(updateCountdown, 60000);
 
 /* ==========================================================
-   Committee Passport Photo Cards + Filter + Live Preview
+   Lightbox Modal Helpers (shared by Group & Committee Photos)
+   ========================================================== */
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightboxImg");
+const lightboxClose = document.getElementById("lightboxClose");
+
+function openImageLightbox(src, alt = "Full view preview") {
+  if (!src) return;
+  lightboxImg.src = src;
+  lightboxImg.alt = alt;
+  lightbox.classList.add("open");
+  lightbox.setAttribute("aria-hidden", "false");
+}
+
+function closeLightbox() {
+  lightbox.classList.remove("open");
+  lightbox.setAttribute("aria-hidden", "true");
+}
+
+lightboxClose.addEventListener("click", closeLightbox);
+lightbox.addEventListener("click", (e) => {
+  if (e.target === lightbox) closeLightbox();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeLightbox();
+});
+
+/* ==========================================================
+   Committee Passport Photo Cards + Filter + Full View Lightbox
+   (Clicking a loaded photo views it full-size — no upload popup!)
    ========================================================== */
 const committeeGrid = document.getElementById("committeeGrid");
-const memberPhotoInput = document.getElementById("memberPhotoInput");
-let activePreviewIndex = null;
 
 function renderCommittee(filter = "all") {
   committeeGrid.innerHTML = "";
@@ -172,61 +210,66 @@ function renderCommittee(filter = "all") {
     card.className = "member-card";
     card.style.animationDelay = `${idx * 0.05}s`;
 
-    const fileName = member.photo.split("/").pop();
+    const isDataUrl = typeof member.photo === "string" && member.photo.startsWith("data:");
+    const fileName = !isDataUrl && member.photo ? member.photo.split("/").pop() : "";
+    const displayName = member.name || member.nameMr || "Committee Member";
+    const showMrName = member.name && member.nameMr;
+    const roleBadge = member.designation || member.localRole || "Member";
+    const showLocalRole = member.designation && member.localRole;
 
     card.innerHTML = `
-      <div class="passport-frame" data-member-index="${globalIndex}" title="Click to preview passport photo">
+      <div class="passport-frame" data-member-index="${globalIndex}">
         <div class="passport-placeholder">
-          <div class="avatar-circle">${member.initials}</div>
+          <div class="avatar-circle">${member.initials || "MB"}</div>
           <span class="placeholder-hint">Passport Photo</span>
         </div>
-        <img src="${member.photo}" alt="${member.name} — ${member.designation}" loading="lazy" />
-        <div class="upload-overlay">Click to preview photo</div>
+        <img src="${member.photo}" alt="${displayName} — ${roleBadge}" loading="lazy" />
+        <div class="upload-overlay">View Full Photo</div>
       </div>
-      <span class="member-role">${member.designation}</span>
-      <h3 class="member-name">${member.name}</h3>
-      <p class="member-role-local">${member.localRole}</p>
-      <p class="member-file"><code>${fileName}</code></p>
+      <span class="member-role">${roleBadge}</span>
+      <h3 class="member-name"${!member.name ? ' lang="mr"' : ""}>${displayName}</h3>
+      ${showMrName ? `<p class="member-name-mr" lang="mr">${member.nameMr}</p>` : ""}
+      ${showLocalRole ? `<p class="member-role-local" lang="mr">${member.localRole}</p>` : ""}
+      ${fileName ? `<p class="member-file"><code>${fileName}</code></p>` : ""}
     `;
 
+    const frame = card.querySelector(".passport-frame");
     const img = card.querySelector("img");
     const placeholder = card.querySelector(".passport-placeholder");
 
-    img.addEventListener("load", () => {
+    const markLoaded = () => {
       img.style.display = "block";
       placeholder.style.display = "none";
-    });
+      frame.classList.add("has-photo");
+      frame.setAttribute("title", `View ${displayName}'s photo`);
+    };
 
-    img.addEventListener("error", () => {
+    const markMissing = () => {
       img.style.display = "none";
       placeholder.style.display = "flex";
-    });
+      frame.classList.remove("has-photo");
+      frame.removeAttribute("title");
+    };
 
-    // Click frame to temporarily preview a local passport photo in the browser
-    const frame = card.querySelector(".passport-frame");
+    img.addEventListener("load", markLoaded);
+    img.addEventListener("error", markMissing);
+
+    if (img.complete) {
+      if (img.naturalWidth > 0) markLoaded();
+      else markMissing();
+    }
+
+    // Open loaded photo in fullscreen lightbox (never trigger file upload!)
     frame.addEventListener("click", () => {
-      activePreviewIndex = globalIndex;
-      memberPhotoInput.click();
+      if (frame.classList.contains("has-photo")) {
+        const altLabel = `${displayName}${showMrName ? ` (${member.nameMr})` : ""} — ${roleBadge}`;
+        openImageLightbox(img.src, altLabel);
+      }
     });
 
     committeeGrid.appendChild(card);
   });
 }
-
-memberPhotoInput.addEventListener("change", (event) => {
-  const file = event.target.files?.[0];
-  if (!file || activePreviewIndex === null) return;
-
-  const reader = new FileReader();
-  reader.onload = (e) => {
-    COMMITTEE_MEMBERS[activePreviewIndex].photo = e.target.result;
-    const activeFilter =
-      document.querySelector(".filter-btn.active")?.dataset.filter || "all";
-    renderCommittee(activeFilter);
-  };
-  reader.readAsDataURL(file);
-  memberPhotoInput.value = "";
-});
 
 document.querySelectorAll(".filter-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -246,9 +289,6 @@ const groupPlaceholder = document.getElementById("groupPlaceholder");
 const groupPhotoInput = document.getElementById("groupPhotoInput");
 const toggleFitBtn = document.getElementById("toggleFitBtn");
 const fullscreenGroupBtn = document.getElementById("fullscreenGroupBtn");
-const lightbox = document.getElementById("lightbox");
-const lightboxImg = document.getElementById("lightboxImg");
-const lightboxClose = document.getElementById("lightboxClose");
 
 function markGroupLoaded() {
   groupPhotoImg.classList.add("loaded");
@@ -291,27 +331,13 @@ toggleFitBtn.addEventListener("click", () => {
   toggleFitBtn.textContent = isCoverFit ? "Alignment: Cover" : "Alignment: Contain";
 });
 
-function openLightbox() {
+function openGroupLightbox() {
   if (!groupPhotoImg.classList.contains("loaded")) return;
-  lightboxImg.src = groupPhotoImg.src;
-  lightbox.classList.add("open");
-  lightbox.setAttribute("aria-hidden", "false");
+  openImageLightbox(groupPhotoImg.src, "Bhoir Ali Boys — Group Photo");
 }
 
-function closeLightbox() {
-  lightbox.classList.remove("open");
-  lightbox.setAttribute("aria-hidden", "true");
-}
-
-fullscreenGroupBtn.addEventListener("click", openLightbox);
-groupPhotoImg.addEventListener("click", openLightbox);
-lightboxClose.addEventListener("click", closeLightbox);
-lightbox.addEventListener("click", (e) => {
-  if (e.target === lightbox) closeLightbox();
-});
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeLightbox();
-});
+fullscreenGroupBtn.addEventListener("click", openGroupLightbox);
+groupPhotoImg.addEventListener("click", openGroupLightbox);
 
 /* ==========================================================
    Scroll Reveal & Animated Stat Counters

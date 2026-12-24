@@ -320,11 +320,16 @@ const modalPhotoInput = document.getElementById("modalPhotoInput");
 
 const editMemberIndex = document.getElementById("editMemberIndex");
 const fieldMemberName = document.getElementById("fieldMemberName");
+const fieldMemberNameMr = document.getElementById("fieldMemberNameMr");
+const autoMarathiToggle = document.getElementById("autoMarathiToggle");
+const generateMarathiBtn = document.getElementById("generateMarathiBtn");
+const marathiStatus = document.getElementById("marathiStatus");
 const fieldMemberInitials = document.getElementById("fieldMemberInitials");
 const fieldMemberDesignation = document.getElementById("fieldMemberDesignation");
 const fieldMemberLocal = document.getElementById("fieldMemberLocal");
 const fieldMemberCategory = document.getElementById("fieldMemberCategory");
 const fieldMemberPhotoPath = document.getElementById("fieldMemberPhotoPath");
+const mrDesignationChips = document.getElementById("mrDesignationChips");
 
 let tempMemberPhoto = "";
 
@@ -349,15 +354,22 @@ function renderMembersAdmin() {
   }
 
   state.committee.forEach((m, index) => {
+    const primaryName = m.name || m.nameMr || "Unnamed Member";
+    const secondaryName = m.name && m.nameMr ? ` <span class="member-name-mr-admin">${m.nameMr}</span>` : "";
+    const roleLabel =
+      m.designation && m.localRole
+        ? `${m.designation} · ${m.localRole}`
+        : m.designation || m.localRole || "Member";
+
     const row = document.createElement("div");
     row.className = "member-row";
     row.innerHTML = `
       <div class="member-thumb">
-        <img src="${m.photo}" alt="${m.name}" />
+        <img src="${m.photo}" alt="${primaryName}" />
       </div>
       <div class="member-info">
-        <strong>${m.name}</strong>
-        <small>${m.designation}${m.localRole ? ` · ${m.localRole}` : ""} · <em>${m.category}</em></small>
+        <strong>${primaryName}${secondaryName}</strong>
+        <small>${roleLabel} · <em>${m.category}</em></small>
       </div>
       <div class="member-row-actions">
         <button type="button" class="icon-btn" data-action="up" data-index="${index}" title="Move up">↑</button>
@@ -394,7 +406,8 @@ membersAdminList.addEventListener("click", (e) => {
   } else if (action === "edit") {
     openMemberModal(idx);
   } else if (action === "delete") {
-    if (confirm(`Remove "${state.committee[idx].name}"?`)) {
+    const displayLabel = state.committee[idx].name || state.committee[idx].nameMr || "this member";
+    if (confirm(`Remove "${displayLabel}"?`)) {
       state.committee.splice(idx, 1);
       saveData(state);
       renderMembersAdmin();
@@ -413,6 +426,8 @@ function openMemberModal(index = null) {
   if (isEdit) {
     const m = state.committee[index];
     fieldMemberName.value = m.name;
+    if (fieldMemberNameMr) fieldMemberNameMr.value = m.nameMr || "";
+    if (marathiStatus) marathiStatus.textContent = "";
     fieldMemberInitials.value = m.initials || "";
     fieldMemberDesignation.value = m.designation;
     fieldMemberLocal.value = m.localRole || "";
@@ -422,6 +437,9 @@ function openMemberModal(index = null) {
     setModalPreview(m.photo, m.initials || "Photo");
   } else {
     memberForm.reset();
+    if (fieldMemberNameMr) fieldMemberNameMr.value = "";
+    if (autoMarathiToggle) autoMarathiToggle.checked = true;
+    if (marathiStatus) marathiStatus.textContent = "";
     tempMemberPhoto = "";
     fieldMemberCategory.value = "volunteers";
     setModalPreview("", "Photo");
@@ -457,21 +475,238 @@ fieldMemberPhotoPath.addEventListener("input", () => {
   setModalPreview(fieldMemberPhotoPath.value.trim(), fieldMemberInitials.value || "Photo");
 });
 
+if (mrDesignationChips) {
+  mrDesignationChips.addEventListener("click", (e) => {
+    const chip = e.target.closest(".mr-chip");
+    if (!chip) return;
+    fieldMemberLocal.value = chip.dataset.mr || "";
+    if (!fieldMemberDesignation.value.trim() && chip.dataset.en) {
+      fieldMemberDesignation.value = chip.dataset.en;
+    }
+    fieldMemberLocal.focus();
+  });
+}
+
+/* ==========================================================
+   English -> Marathi Auto Name Transliteration (Hybrid)
+   Uses Google Input Tools Marathi API when online, with a
+   smart offline Marathi dictionary + phonetic fallback.
+   ========================================================== */
+const MARATHI_NAME_DICT = {
+  bhoir: "भोईर", patil: "पाटील", mhatre: "म्हात्रे", koli: "कोळी",
+  deshmukh: "देशमुख", pawar: "पवार", jadhav: "जाधव", shinde: "शिंदे",
+  gaikwad: "गायकवाड", kadam: "कदम", sawant: "सावंत", more: "मोरे",
+  chavan: "चव्हाण", thorat: "थोरात", gharat: "घरत", thakur: "ठाकूर",
+  tandel: "तांडेल", kharpatil: "खारपाटील", naik: "नाईक", raut: "राऊत",
+  mali: "माळी", bhosale: "भोसले", kulkarni: "कुलकर्णी", joshi: "जोशी",
+  rajesh: "राजेश", chinmay: "चिन्मय", omkar: "ओंकार", rohit: "रोहित",
+  sagar: "सागर", akshay: "अक्षय", prasad: "प्रसाद", saurabh: "सौरभ",
+  shubham: "शुभम", harsh: "हर्ष", harshal: "हर्षल", aditya: "आदित्य",
+  nikhil: "निखिल", sanket: "संकेत", pranav: "प्रणव", prathamesh: "प्रथमेश",
+  rahul: "राहुल", vishal: "विशाल", amit: "अमित", sumit: "सुमित",
+  ganesh: "गणेश", mahesh: "महेश", suresh: "सुरेश", ramesh: "रमेश",
+  dinesh: "दिनेश", sandeep: "संदीप", sandip: "संदीप", pradeep: "प्रदीप",
+  avinash: "अविनाश", tejas: "तेजस", yash: "यश", sahil: "साहिल",
+  swapnil: "स्वप्नील", amol: "अमोल", aniket: "अनिकेत", tanmay: "तन्मय",
+  vivek: "विवेक", kiran: "किरण", nilesh: "निलेश", rupesh: "रुपेश",
+  shailesh: "शैलेश", santosh: "संतोष", deepak: "दीपक", vinod: "विनोद",
+  sanjay: "संजय", vijay: "विजय", ajay: "अजय", manoj: "मनोज",
+  sachin: "सचिन", narendra: "नरेंद्र", devendra: "देवेंद्र", ravindra: "रवींद्र",
+  vaibhav: "वैभव", mayur: "मयूर", krunal: "कृणाल", kunal: "कुणाल",
+  tushar: "तुषार", rushikesh: "ऋषिकेश", hrishikesh: "हृषिकेश", shreyash: "श्रेयश",
+  vedant: "वेदांत", atharva: "अथर्व", siddharth: "सिद्धार्थ", saurav: "सौरव",
+  pratik: "प्रतीक", kartik: "कार्तिक", rishi: "ऋषी", parth: "पार्थ",
+  suraj: "सूरज", akash: "आकाश", vikas: "विकास", anil: "अनिल",
+  sunil: "सुनील", ashok: "अशोक", prakash: "प्रकाश", ganpat: "गणपत",
+  shankar: "शंकर", narayan: "नारायण", krishna: "कृष्ण", vitthal: "विठ्ठल",
+  ram: "राम", shyam: "श्याम", om: "ओम", sai: "साई", raj: "राज",
+  jay: "जय", shree: "श्री", shri: "श्री", aai: "आई", baba: "बाबा"
+};
+
+function phoneticWordToDevanagari(rawWord) {
+  const lower = rawWord.toLowerCase().replace(/[^a-z]/g, "");
+  if (!lower) return rawWord;
+  if (MARATHI_NAME_DICT[lower]) return MARATHI_NAME_DICT[lower];
+
+  const consonants = [
+    ["ksh", "क्ष"], ["gny", "ज्ञ"], ["dny", "ज्ञ"], ["kh", "ख"], ["gh", "घ"],
+    ["ch", "च"], ["jh", "झ"], ["th", "थ"], ["dh", "ध"], ["ph", "फ"],
+    ["bh", "भ"], ["sh", "श"], ["ng", "ंग"],
+    ["k", "क"], ["g", "ग"], ["c", "क"], ["j", "ज"], ["t", "त"],
+    ["d", "द"], ["n", "न"], ["p", "प"], ["f", "फ"], ["b", "ब"],
+    ["m", "म"], ["y", "य"], ["r", "र"], ["l", "ल"], ["v", "व"],
+    ["w", "व"], ["s", "स"], ["h", "ह"], ["z", "झ"], ["q", "क"], ["x", "क्स"]
+  ];
+  const vowelsStart = [
+    ["aa", "आ"], ["ee", "ई"], ["oo", "ऊ"], ["ai", "ऐ"], ["au", "औ"],
+    ["ou", "औ"], ["ei", "ए"], ["a", "अ"], ["i", "इ"], ["u", "उ"],
+    ["e", "ए"], ["o", "ओ"]
+  ];
+  const matras = [
+    ["aa", "ा"], ["ee", "ी"], ["oo", "ू"], ["ai", "ै"], ["au", "ौ"],
+    ["ou", "ौ"], ["ei", "े"], ["a", ""], ["i", "ि"], ["u", "ु"],
+    ["e", "े"], ["o", "ो"]
+  ];
+
+  let i = 0;
+  let out = "";
+  let prevWasConsonant = false;
+
+  while (i < lower.length) {
+    let matched = false;
+
+    if (!prevWasConsonant) {
+      for (const [k, v] of vowelsStart) {
+        if (lower.startsWith(k, i)) {
+          out += v;
+          i += k.length;
+          prevWasConsonant = false;
+          matched = true;
+          break;
+        }
+      }
+      if (matched) continue;
+    } else {
+      for (const [k, v] of matras) {
+        if (lower.startsWith(k, i)) {
+          out += v;
+          i += k.length;
+          prevWasConsonant = false;
+          matched = true;
+          break;
+        }
+      }
+      if (matched) continue;
+    }
+
+    for (const [k, v] of consonants) {
+      if (lower.startsWith(k, i)) {
+        if (prevWasConsonant) out += "्";
+        out += v;
+        i += k.length;
+        prevWasConsonant = true;
+        matched = true;
+        break;
+      }
+    }
+    if (!matched) {
+      out += lower[i];
+      i += 1;
+      prevWasConsonant = false;
+    }
+  }
+  return out;
+}
+
+function offlineTransliterateMarathi(text) {
+  return text
+    .trim()
+    .split(/\s+/)
+    .map(phoneticWordToDevanagari)
+    .join(" ");
+}
+
+let mrReqSeq = 0;
+let mrDebounceTimer = null;
+
+async function generateMarathiName(force = false) {
+  if (!fieldMemberName || !fieldMemberNameMr) return;
+  if (!force && autoMarathiToggle && !autoMarathiToggle.checked) return;
+
+  const englishText = fieldMemberName.value.trim();
+  if (!englishText) {
+    if (marathiStatus) marathiStatus.textContent = "";
+    if (autoMarathiToggle && autoMarathiToggle.checked) fieldMemberNameMr.value = "";
+    return;
+  }
+
+  const reqId = ++mrReqSeq;
+  if (marathiStatus) marathiStatus.textContent = "Generating…";
+
+  try {
+    const url = `https://inputtools.google.com/request?text=${encodeURIComponent(englishText)}&itc=mr-t-i0-und&num=1&cp=0&cs=1&ie=utf-8&oe=utf-8&app=demopage`;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 3500);
+    const res = await fetch(url, { signal: controller.signal });
+    clearTimeout(timer);
+
+    if (!res.ok) throw new Error("API error");
+    const data = await res.json();
+    if (reqId !== mrReqSeq) return;
+
+    if (data?.[0] === "SUCCESS" && Array.isArray(data[1])) {
+      const converted = data[1]
+        .map((seg) => (Array.isArray(seg[1]) && seg[1][0] ? seg[1][0] : seg[0]))
+        .join("");
+      if (converted) {
+        fieldMemberNameMr.value = converted.trim();
+        if (marathiStatus) marathiStatus.textContent = "✓ Auto-generated";
+        return;
+      }
+    }
+    throw new Error("Empty result");
+  } catch {
+    if (reqId !== mrReqSeq) return;
+    fieldMemberNameMr.value = offlineTransliterateMarathi(englishText);
+    if (marathiStatus) marathiStatus.textContent = "✓ Offline mode";
+  }
+}
+
+if (fieldMemberName) {
+  fieldMemberName.addEventListener("input", () => {
+    if (!autoMarathiToggle || !autoMarathiToggle.checked) return;
+    clearTimeout(mrDebounceTimer);
+    mrDebounceTimer = setTimeout(() => generateMarathiName(false), 300);
+  });
+}
+
+if (autoMarathiToggle) {
+  autoMarathiToggle.addEventListener("change", () => {
+    if (autoMarathiToggle.checked && fieldMemberName.value.trim()) {
+      generateMarathiName(true);
+    } else if (marathiStatus) {
+      marathiStatus.textContent = "Manual mode";
+    }
+  });
+}
+
+if (generateMarathiBtn) {
+  generateMarathiBtn.addEventListener("click", () => generateMarathiName(true));
+}
+
 memberForm.addEventListener("submit", (e) => {
   e.preventDefault();
   const name = fieldMemberName.value.trim();
-  const autoInitials = name
+  const nameMr = fieldMemberNameMr ? fieldMemberNameMr.value.trim() : "";
+  const designation = fieldMemberDesignation.value.trim();
+  const localRole = fieldMemberLocal.value.trim();
+
+  if (!name && !nameMr) {
+    showToast("Please enter a name in English or Marathi.");
+    fieldMemberName.focus();
+    return;
+  }
+
+  if (!designation && !localRole) {
+    showToast("Please enter a designation in English or Marathi.");
+    fieldMemberDesignation.focus();
+    return;
+  }
+
+  const baseForInitials = name || nameMr;
+  const autoInitials = baseForInitials
     .split(/\s+/)
-    .map((w) => w[0] || "")
+    .map((w) => Array.from(w)[0] || "")
     .join("")
     .slice(0, 2)
     .toUpperCase();
 
   const memberObj = {
     name,
+    nameMr,
     initials: (fieldMemberInitials.value.trim() || autoInitials || "MB").toUpperCase(),
-    designation: fieldMemberDesignation.value.trim(),
-    localRole: fieldMemberLocal.value.trim(),
+    designation,
+    localRole,
     category: fieldMemberCategory.value,
     photo: tempMemberPhoto || fieldMemberPhotoPath.value.trim() || "images/committee/member.jpg"
   };

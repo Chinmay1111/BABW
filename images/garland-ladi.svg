@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 144" width="48" height="144" aria-hidden="true">
+  <defs>
+    <linearGradient id="lLeaf" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#43a047"/>
+      <stop offset="100%" stop-color="#1b5e20"/>
+    </linearGradient>
+    <radialGradient id="lY" cx="42%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#fff59d"/>
+      <stop offset="48%" stop-color="#ffca28"/>
+      <stop offset="82%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </radialGradient>
+    <radialGradient id="lO" cx="42%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#ffcc80"/>
+      <stop offset="48%" stop-color="#ff8a3d"/>
+      <stop offset="82%" stop-color="#f4511e"/>
+      <stop offset="100%" stop-color="#bf360c"/>
+    </radialGradient>
+    <radialGradient id="lR" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ff8a80"/>
+      <stop offset="50%" stop-color="#e53935"/>
+      <stop offset="100%" stop-color="#8e0000"/>
+    </radialGradient>
+    <g id="fY">
+      <circle cx="0" cy="-7" r="5" fill="#e69500"/>
+      <circle cx="6.6" cy="-2.2" r="5" fill="#e69500"/>
+      <circle cx="4.1" cy="5.7" r="5" fill="#e69500"/>
+      <circle cx="-4.1" cy="5.7" r="5" fill="#e69500"/>
+      <circle cx="-6.6" cy="-2.2" r="5" fill="#e69500"/>
+      <circle cx="0" cy="0" r="8.6" fill="url(#lY)"/>
+      <circle cx="0" cy="-3.2" r="2.5" fill="#fff59d" opacity="0.8"/>
+      <circle cx="0" cy="0" r="2.1" fill="#d97706"/>
+    </g>
+    <g id="fO">
+      <circle cx="0" cy="-7" r="5" fill="#c43e00"/>
+      <circle cx="6.6" cy="-2.2" r="5" fill="#c43e00"/>
+      <circle cx="4.1" cy="5.7" r="5" fill="#c43e00"/>
+      <circle cx="-4.1" cy="5.7" r="5" fill="#c43e00"/>
+      <circle cx="-6.6" cy="-2.2" r="5" fill="#c43e00"/>
+      <circle cx="0" cy="0" r="8.6" fill="url(#lO)"/>
+      <circle cx="0" cy="-3.2" r="2.5" fill="#ffd180" opacity="0.8"/>
+      <circle cx="0" cy="0" r="2.1" fill="#a52707"/>
+    </g>
+  </defs>
+
+  <!-- Center thread -->
+  <line x1="24" y1="0" x2="24" y2="144" stroke="#f4c430" stroke-width="2"/>
+
+  <!-- Small side leaves -->
+  <path d="M24,26 C15,31 9,42 12,48 C18,45 23,36 24,26 Z" fill="url(#lLeaf)"/>
+  <path d="M24,26 C33,31 39,42 36,48 C30,45 25,36 24,26 Z" fill="url(#lLeaf)"/>
+  <path d="M24,98 C15,103 9,114 12,120 C18,117 23,108 24,98 Z" fill="url(#lLeaf)"/>
+  <path d="M24,98 C33,103 39,114 36,120 C30,117 25,108 24,98 Z" fill="url(#lLeaf)"/>
+
+  <!-- Seamless repeating flower sequence -->
+  <use href="#fY" transform="translate(24,18) scale(1.06)"/>
+  <use href="#fO" transform="translate(24,42) scale(1.02)"/>
+  <circle cx="24" cy="60" r="4.8" fill="#fffdf7" stroke="#e6dcc5" stroke-width="0.8"/>
+  <circle cx="24" cy="70" r="6.4" fill="url(#lR)"/>
+  <circle cx="22.5" cy="68.2" r="2" fill="#ffcdd2" opacity="0.7"/>
+  <circle cx="24" cy="81" r="4.8" fill="#fffdf7" stroke="#e6dcc5" stroke-width="0.8"/>
+  <use href="#fY" transform="translate(24,98) scale(1.04)"/>
+  <use href="#fO" transform="translate(24,122) scale(1.02)"/>
+  <circle cx="24" cy="139" r="4.2" fill="#fffdf7" stroke="#e6dcc5" stroke-width="0.8"/>
+  <circle cx="24" cy="-5" r="4.2" fill="#fffdf7" stroke="#e6dcc5" stroke-width="0.8"/>
+</svg>
