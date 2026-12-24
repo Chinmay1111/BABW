@@ -1,6 +1,9 @@
-# Bhoir Ali Boys — Shanteshwari Devi Dharmik Yatra (Demo Website)
+# Bhoir Ali Boys — Shanteshwari Devi Dharmik Yatra
 
-A simple, warm, animated HTML/CSS/JS demo website for **Bhoir Ali Boys**.
+🌐 **Live Website:** https://chinmay1111.github.io/BABW/  
+🎬 **Photo & Video Gallery:** https://chinmay1111.github.io/BABW/gallery.html
+
+A simple, warm, animated HTML/CSS/JS website for **Bhoir Ali Boys**.
 
 ## Folder Structure
 
