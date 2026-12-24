@@ -286,7 +286,6 @@ renderCommittee("all");
    ========================================================== */
 const groupPhotoImg = document.getElementById("groupPhotoImg");
 const groupPlaceholder = document.getElementById("groupPlaceholder");
-const groupPhotoInput = document.getElementById("groupPhotoInput");
 const toggleFitBtn = document.getElementById("toggleFitBtn");
 const fullscreenGroupBtn = document.getElementById("fullscreenGroupBtn");
 
@@ -311,17 +310,6 @@ if (groupPhotoImg.complete) {
     markGroupMissing();
   }
 }
-
-groupPhotoInput.addEventListener("change", (event) => {
-  const file = event.target.files?.[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = (e) => {
-    groupPhotoImg.src = e.target.result;
-    markGroupLoaded();
-  };
-  reader.readAsDataURL(file);
-});
 
 let isCoverFit = true;
 toggleFitBtn.addEventListener("click", () => {
